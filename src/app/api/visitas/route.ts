@@ -13,7 +13,9 @@ export async function POST(req: Request) {
   if (!(await limitar("general", `visita:${ip}`)).ok) return new Response(null, { status: 204 });
   let d: Record<string, unknown>;
   try {
-    d = JSON.parse((await req.text()).slice(0, 4000));
+    const crudo: unknown = JSON.parse((await req.text()).slice(0, 4000));
+    if (!crudo || typeof crudo !== "object" || Array.isArray(crudo)) return new Response(null, { status: 204 });
+    d = crudo as Record<string, unknown>;
   } catch {
     return new Response(null, { status: 204 });
   }
