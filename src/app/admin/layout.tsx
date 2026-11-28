@@ -4,6 +4,7 @@ export const metadata = { title: { default: "Administración", template: "%s · 
 
 const SECCIONES = [
   ["/admin", "Resumen"],
+  ["/admin/visitas", "Visitas"],
   ["/admin/banco", "Banco y releases"],
   ["/admin/comercio", "Precios y promociones"],
   ["/admin/limites", "Límites del plan"],

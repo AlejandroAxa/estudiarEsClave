@@ -3,6 +3,7 @@ import { Anybody, Instrument_Serif, Red_Hat_Text } from "next/font/google";
 import { cookies } from "next/headers";
 import { Encabezado } from "@/components/encabezado";
 import { Pie } from "@/components/pie";
+import { Medidor } from "@/components/medidor";
 import "katex/dist/katex.min.css";
 import "./globals.css";
 import { urlSitio } from "@/lib/sitio";
@@ -36,6 +37,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         <Encabezado />
         <main id="contenido">{children}</main>
         <Pie />
+        <Medidor />
       </body>
     </html>
   );

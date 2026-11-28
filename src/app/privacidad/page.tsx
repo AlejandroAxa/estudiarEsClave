@@ -42,6 +42,12 @@ export default function Privacidad() {
       </p>
       <h2>Cookies</h2>
       <p>Usamos cookies propias para mantener tu sesión, recordar tu tema de color y guardar un examen sin cuenta. No usamos cookies de publicidad.</p>
+      <h2>Estadísticas de visitas</h2>
+      <p>
+        Para saber qué páginas se visitan y de dónde llega la gente (por ejemplo, TikTok o Google), guardamos la página, el sitio de origen y si
+        entras desde un celular. No usamos cookies para esto ni guardamos tu IP: con ella y tu navegador calculamos un código que cambia cada día,
+        solo para contar personas distintas. Estos registros se borran a los 13 meses.
+      </p>
       <h2>Edad</h2>
       <p>Puedes usar el sitio si tienes la edad para presentar el examen. Las compras las hace una persona mayor de edad.</p>
     </div>

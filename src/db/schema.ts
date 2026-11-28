@@ -990,3 +990,27 @@ export const auditoria = pgTable("auditoria", {
   entidadId: varchar("entidad_id", { length: 120 }).notNull(),
   fecha: ts("fecha").notNull().defaultNow(),
 });
+
+/* ───────────────────────── Visitas ───────────────────────── */
+
+/**
+ * Una fila por página vista, para saber de dónde llega la gente. Sin cookies
+ * ni IP guardada: `visitante` es un hash que cambia cada día (IP + navegador +
+ * secreto), así que sirve para contar personas distintas en un día y nada más.
+ */
+export const visita = pgTable(
+  "visita",
+  {
+    id: bigserial("id", { mode: "number" }).primaryKey(),
+    fecha: ts("fecha").notNull().defaultNow(),
+    ruta: varchar("ruta", { length: 200 }).notNull(),
+    referente: varchar("referente", { length: 120 }),
+    fuente: varchar("fuente", { length: 60 }),
+    medio: varchar("medio", { length: 60 }),
+    campana: varchar("campana", { length: 80 }),
+    contenido: varchar("contenido", { length: 80 }),
+    visitante: char("visitante", { length: 16 }).notNull(),
+    movil: boolean("movil").notNull().default(false),
+  },
+  (t) => [index("visita_fecha_ix").on(t.fecha)],
+);
