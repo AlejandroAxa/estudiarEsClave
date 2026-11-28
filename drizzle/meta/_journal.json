@@ -43,6 +43,13 @@
       "when": 1795818303318,
       "tag": "0005_racha_aciertos",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1795901098313,
+      "tag": "0006_visitas",
+      "breakpoints": true
     }
   ]
 }

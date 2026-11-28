@@ -13,6 +13,8 @@ export async function GET(req: Request) {
     sesiones: await n(sql`delete from sesion where vence_en < now()`),
     verificaciones: await n(sql`delete from verificacion where vence_en < now()`),
     enlaces: await n(sql`delete from enlace_compartido where vence_en < now() - interval '90 days' and id not in (select enlace_id from orden where enlace_id is not null)`),
+    // Visitas: con 13 meses basta para comparar una temporada con la anterior.
+    visitas: await n(sql`delete from visita where fecha < now() - interval '13 months'`),
     minisAnonimos: await n(sql`delete from intento where sesion_anonima_id is not null and inicia_en < now() - interval '30 days'`),
     // Gráficas guardadas en disco (VPS): los enlaces viven a lo sumo unos meses.
     graficas: await borrarViejos("avance", 180),
