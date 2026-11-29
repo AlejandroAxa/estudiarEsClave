@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { BotonInstagram } from "@/components/boton-instagram";
+import { BotonFacebook } from "@/components/boton-facebook";
 import { BotonTikTok } from "@/components/boton-tiktok";
+import { BotonYouTube } from "@/components/boton-youtube";
 
 export function Pie() {
   return (
@@ -15,7 +16,8 @@ export function Pie() {
           </p>
           <p className="redes-fila" style={{ marginTop: 14 }}>
             <BotonTikTok texto="TikTok" />
-            <BotonInstagram texto="Instagram" />
+            <BotonYouTube texto="YouTube" />
+            <BotonFacebook texto="Facebook" />
           </p>
         </div>
         <nav aria-label="Pie" style={{ display: "grid", gap: 6 }}>
