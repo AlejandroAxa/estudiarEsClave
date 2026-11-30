@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { metaPagina } from "@/lib/seo";
 import type { Metadata } from "next";
 import { Check, Minus } from "lucide-react";
 import { db } from "@/db";
@@ -12,11 +13,12 @@ import { PedirFamilia } from "./familia";
 import { Brillos, LineaTiempo } from "@/components/estilos/producto";
 import { BuscaTuPlan } from "@/components/busca-tu-plan";
 
-export const metadata: Metadata = {
-  title: "Planes y precios",
-  description:
+export const metadata: Metadata = metaPagina({
+  titulo: "Planes y precios del simulador EXANI-II BUAP",
+  ruta: "/planes",
+  descripcion:
     "Empieza gratis. Un plan para cada área de la BUAP (Económico Administrativas, Sociales y Humanidades, Naturales y de Salud, Ingenierías y Exactas) y el Paquete Medicina. Un solo pago hasta el día del examen, IVA incluido.",
-};
+});
 
 const filas: [string, string, string, string][] = [
   ["Mini diagnóstico", "Sí", "Sí", "Sí"],

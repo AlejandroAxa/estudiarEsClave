@@ -20,6 +20,16 @@ import { BotonTikTok } from "@/components/boton-tiktok";
 import { BotonYouTube } from "@/components/boton-youtube";
 import { PREGUNTAS } from "@/textos/preguntas";
 import { t } from "@/textos/es-MX";
+import type { Metadata } from "next";
+import { jsonLd, ldOrganizacion, metaPagina } from "@/lib/seo";
+
+export const metadata: Metadata = metaPagina({
+  titulo: "Simulador EXANI-II BUAP para el examen de admisión · Estudiar es Clave",
+  tituloAbsoluto: true,
+  descripcion:
+    "Simulador del examen de admisión de la BUAP (EXANI-II) por área y carrera: diagnóstico gratis por temas, preguntas diarias con la explicación de cada opción y tus 3 prioridades de estudio.",
+  ruta: "/",
+});
 
 /**
  * Portada. Dirección: una foto del campus a todo lo ancho al abrir y, después, negro y
@@ -76,6 +86,7 @@ export default async function Portada() {
 
   return (
     <div className="joa">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(ldOrganizacion()) }} />
       <section className="joa-hero" id="portada-hero">
         <div className="joa-hero-foto" aria-hidden>
           <Image

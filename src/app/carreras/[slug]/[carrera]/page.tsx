@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { jsonLd, ldMigas, ldPreguntas, metaPagina } from "@/lib/seo";
 import { FotoArena } from "@/components/foto-arena";
 import { planDeRuta } from "@/lib/planes-area";
 import Link from "next/link";
@@ -25,11 +26,12 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug, carrera } = await params;
   const c = carreraPorSlug(slug, carrera);
   if (!c) return {};
-  return {
-    title: `EXANI-II para ${c.nombre} BUAP: qué viene y cómo prepararte`,
-    description: `Qué presentas en el EXANI-II si vas por ${c.nombre} en la BUAP (${c.area.nombre}): las 190 preguntas por área, qué reforzar y un mini diagnóstico gratis sin registro.`,
-    alternates: { canonical: `/carreras/${slug}/${carrera}` },
-  };
+  return metaPagina({
+    titulo: `Examen de admisión ${c.nombre} BUAP: EXANI-II y cómo prepararte`,
+    descripcion: `Qué presentas en el EXANI-II si vas por ${c.nombre} en la BUAP (${c.area.nombre}): las 190 preguntas por área, qué reforzar y un mini diagnóstico gratis sin registro.`,
+    ruta: `/carreras/${slug}/${carrera}`,
+    imagenPropia: true,
+  });
 }
 
 export default async function PaginaCarrera({ params }: Params) {
@@ -70,15 +72,13 @@ export default async function PaginaCarrera({ params }: Params) {
       r: "Empieza por saber dónde estás: un diagnóstico te dice qué subáreas dominas y cuáles no. Luego practica un poco cada día empezando por tus prioridades, y haz un simulacro con tiempo cada par de semanas.",
     },
   ];
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faq.map((f) => ({ "@type": "Question", name: f.p, acceptedAnswer: { "@type": "Answer", text: f.r } })),
-  };
-
   return (
     <div className={`ag ag-${a.tema} carrera`} style={{ "--acento": a.acento } as React.CSSProperties}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(ldPreguntas(faq)) }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLd(ldMigas([["Áreas generales", "/carreras"], [a.corto, `/carreras/${a.slug}`], [c.nombre, `/carreras/${a.slug}/${c.slug}`]])) }}
+      />
       <section className="noche band area-hero ag-hero">
         <div className="wrap area-hero-rejilla" style={{ position: "relative", zIndex: 1 }}>
           <div>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { jsonLd, ldMigas, metaPagina } from "@/lib/seo";
 import { FotoArena } from "@/components/foto-arena";
 import { planDeRuta } from "@/lib/planes-area";
 import Link from "next/link";
@@ -20,10 +21,12 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const a = areaGeneralPorSlug((await params).slug);
   if (!a) return {};
-  return {
-    title: `${a.nombre} BUAP: carreras, examen y diagnóstico`,
-    description: `Las ${totalCarreras(a)} licenciaturas de ${a.nombre} en la BUAP, qué presentas en el EXANI-II y un diagnóstico gratis con preguntas de tu área.`,
-  };
+  return metaPagina({
+    titulo: `${a.nombre} BUAP: carreras y examen de admisión`,
+    descripcion: `Las ${totalCarreras(a)} licenciaturas de ${a.nombre} en la BUAP, qué presentas en el EXANI-II y un diagnóstico gratis con preguntas de tu área.`,
+    ruta: `/carreras/${a.slug}`,
+    imagenPropia: true,
+  });
 }
 
 export default async function PaginaAreaGeneral({ params }: { params: Promise<{ slug: string }> }) {
@@ -42,6 +45,7 @@ export default async function PaginaAreaGeneral({ params }: { params: Promise<{ 
 
   return (
     <div className={`ag ag-${a.tema}`} style={{ "--acento": a.acento } as React.CSSProperties}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(ldMigas([["Áreas generales", "/carreras"], [a.nombre, `/carreras/${a.slug}`]])) }} />
       <section className="noche band area-hero ag-hero">
         <div className="wrap area-hero-rejilla" style={{ position: "relative", zIndex: 1 }}>
           <div>

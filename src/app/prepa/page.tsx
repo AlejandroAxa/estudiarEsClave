@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
+import { metaPagina } from "@/lib/seo";
 import Link from "next/link";
 
-export const metadata: Metadata = { title: "EXANI-I para entrar a la prepa" };
+export const metadata: Metadata = metaPagina({
+  titulo: "EXANI-I para entrar a la prepa",
+  descripcion: "Estamos preparando el simulador del EXANI-I, el examen de admisión al bachillerato: preguntas originales revisadas por un docente y un diagnóstico de qué estudiar primero.",
+  ruta: "/prepa",
+});
 
 export default function Prepa() {
   return (

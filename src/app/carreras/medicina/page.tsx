@@ -1,18 +1,24 @@
 import type { Metadata } from "next";
+import { jsonLd, ldMigas, metaPagina } from "@/lib/seo";
 import Link from "next/link";
 import { Enunciado, Explicacion, Formula } from "@/components/formula";
 import { muestrasPublicas } from "@/lib/consultas";
 
-export const metadata: Metadata = {
-  title: "EXANI-II para Medicina: preguntas resueltas",
-  description: "Tres preguntas originales tipo EXANI-II para Medicina, resueltas y explicadas, y un diagnóstico gratis por subáreas.",
-};
+export const metadata: Metadata = metaPagina({
+  titulo: "Examen de admisión Medicina BUAP: EXANI-II y preguntas resueltas",
+  descripcion: "Qué trae el examen de admisión a Medicina en la BUAP (EXANI-II y EIPM), tres preguntas originales resueltas y explicadas, y un diagnóstico gratis por subáreas.",
+  ruta: "/carreras/medicina",
+});
 export const revalidate = 3600;
 
 export default async function Medicina() {
   const muestras = await muestrasPublicas("medicina", 3).catch(() => []);
   return (
     <div className="wrap band pila angosto">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLd(ldMigas([["Áreas generales", "/carreras"], ["Ciencias Naturales y de Salud", "/carreras/ciencias-naturales-y-de-salud"], ["Medicina", "/carreras/medicina"]])) }}
+      />
       <nav className="migas migas-claras" aria-label="Ruta">
         <Link href="/carreras">Áreas generales</Link> <span aria-hidden>/</span>{" "}
         <Link href="/carreras/ciencias-naturales-y-de-salud">Ciencias Naturales y de Salud</Link> <span aria-hidden>/</span> <span>Medicina</span>

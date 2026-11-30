@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import { metaPagina } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Aviso de privacidad" };
+export const metadata: Metadata = metaPagina({ titulo: "Aviso de privacidad", descripcion: "Qué datos recaba Estudiar es Clave, para qué los usa y cuáles son tus derechos sobre ellos.", ruta: "/privacidad" });
 
 /**
  * Borrador del aviso integral. Los datos entre corchetes los debe completar el

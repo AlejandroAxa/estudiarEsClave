@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { metaPagina } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -14,12 +15,12 @@ import { IconoArea } from "@/components/area-exani";
 import { Brillos } from "@/components/estilos/producto";
 import { IlustracionArea } from "@/components/ilustracion-area";
 
-export const metadata: Metadata = {
-  title:
-    "Áreas y módulos del EXANI-II: estructura BUAP, temarios y bibliografía",
-  description:
+export const metadata: Metadata = metaPagina({
+  titulo: "Temario del EXANI-II BUAP: áreas, módulos y bibliografía",
+  descripcion:
     "Las 4 áreas de conocimiento del EXANI-II de la BUAP con sus módulos, las áreas que presentan todos, la EIPM de Medicina y los 18 módulos de la guía del CENEVAL, con temario, bibliografía y una pregunta resuelta de cada uno.",
-};
+  ruta: "/areas",
+});
 
 const GRUPOS: { tipo: TipoArea[]; titulo: string; texto: string }[] = [
   {

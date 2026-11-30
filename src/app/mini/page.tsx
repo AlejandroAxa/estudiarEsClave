@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { metaPagina } from "@/lib/seo";
 import Link from "next/link";
 import { OPCIONES_MINI } from "@/lib/areas-generales";
 import { deResumen, resumenPlantillas } from "@/lib/consultas";
@@ -6,11 +7,12 @@ import { sesionActual } from "@/lib/sesion";
 import { BotonMini } from "./boton";
 import { Brillos, LineaTiempo, NoTienes } from "@/components/estilos/producto";
 
-export const metadata: Metadata = {
-  title: "Mini diagnóstico gratis",
-  description:
-    "3 preguntas de cada área del EXANI-II de tu área de conocimiento, en 20 minutos y sin crear cuenta.",
-};
+export const metadata: Metadata = metaPagina({
+  titulo: "Simulador EXANI-II gratis: mini diagnóstico BUAP",
+  descripcion:
+    "Prueba gratis el simulador del examen de admisión BUAP: 3 preguntas de cada área del EXANI-II de tu área de conocimiento, en 20 minutos y sin crear cuenta.",
+  ruta: "/mini",
+});
 
 export default async function Mini({
   searchParams,
