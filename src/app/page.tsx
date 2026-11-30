@@ -13,7 +13,6 @@ import { Lectura } from "@/components/portada/lectura";
 import { Fases } from "@/components/portada/fases";
 import { Arranque } from "@/components/portada/arranque";
 import { BarraAvance } from "@/components/portada/navegacion";
-import { Testimonios } from "@/components/portada/testimonios";
 import { FranjaCampus } from "@/components/portada/campus";
 import { BotonFacebook } from "@/components/boton-facebook";
 import { BotonTikTok } from "@/components/boton-tiktok";
@@ -231,8 +230,6 @@ export default async function Portada() {
       </section>
 
       <FranjaCampus />
-
-      <Testimonios />
 
       <section className="joa-claro" id="precios">
         <div className="wrap">
