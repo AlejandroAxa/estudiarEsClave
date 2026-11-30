@@ -15,8 +15,9 @@ import { Arranque } from "@/components/portada/arranque";
 import { BarraAvance } from "@/components/portada/navegacion";
 import { Testimonios } from "@/components/portada/testimonios";
 import { FranjaCampus } from "@/components/portada/campus";
-import { BotonInstagram } from "@/components/boton-instagram";
+import { BotonFacebook } from "@/components/boton-facebook";
 import { BotonTikTok } from "@/components/boton-tiktok";
+import { BotonYouTube } from "@/components/boton-youtube";
 import { PREGUNTAS } from "@/textos/preguntas";
 import { t } from "@/textos/es-MX";
 
@@ -372,7 +373,8 @@ export default async function Portada() {
               variante="boton"
               texto="Una pregunta al día en TikTok"
             />
-            <BotonInstagram variante="boton" texto="Síguenos en Instagram" />
+            <BotonYouTube variante="boton" texto="Míranos en YouTube" />
+            <BotonFacebook variante="boton" texto="Síguenos en Facebook" />
           </p>
           <p className="joa-nota">{t.aviso.estimacion}</p>
         </div>
