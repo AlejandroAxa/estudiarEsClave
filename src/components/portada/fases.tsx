@@ -11,7 +11,7 @@ const FASES = [
     articulo: "El",
     nombre: "diagnóstico",
     texto:
-      "Todo empieza con 20 minutos. Tres preguntas de cada sección, sin crear cuenta, y sales con lo que dominas, lo que está en desarrollo y tus 3 prioridades.",
+      "Todo empieza con 20 minutos. Tres preguntas de cada área de tu examen (15 en total, 18 si vas por Medicina), sin crear cuenta, y sales con lo que dominas, lo que está en desarrollo y tus 3 prioridades.",
     enlace: { href: "/mini", txt: "Hacer el mini diagnóstico" },
   },
   {

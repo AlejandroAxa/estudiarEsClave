@@ -376,7 +376,7 @@ export function Examen({ intento, secciones, items, textos, ahoraServidor, vocab
   const frase = (arr: readonly string[]) => arr[actual.orden % arr.length];
 
   return (
-    <div>
+    <div className={practica ? undefined : "modo-examen"}>
       <div className="barra-examen">
         <div className="wrap fila entre">
           <div className="fila" style={{ gap: 16 }}>
@@ -624,7 +624,7 @@ export function Examen({ intento, secciones, items, textos, ahoraServidor, vocab
                 )}
               </div>
             )}
-            <div className="fila entre" style={{ marginTop: 24 }}>
+            <div className="fila entre navegacion-examen">
               <button className="btn sec chico" disabled={idx === 0} onClick={() => setIdx((i) => Math.max(0, i - 1))}>
                 <ChevronLeft size={18} aria-hidden /> Anterior
               </button>

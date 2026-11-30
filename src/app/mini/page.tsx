@@ -78,7 +78,7 @@ export default async function Mini({
           </ul>
           <p className="xs">
             ¿No sabes en qué área está tu carrera? Búscala en{" "}
-            <Link href="/carreras">Áreas generales</Link>.
+            <Link href="/carreras">Carreras</Link>.
           </p>
         </div>
       </div>

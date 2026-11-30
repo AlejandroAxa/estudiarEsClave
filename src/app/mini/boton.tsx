@@ -19,7 +19,7 @@ export function BotonMini({ opciones, elegida }: { opciones: { id: string; nombr
       {estado?.error && <p className="aviso error">{estado.error}</p>}
       <div>
         <button className="btn" disabled={enviando}>
-          {enviando ? "Preparando tu consulta…" : "Empezar ahora"}
+          {enviando ? "Preparando tus preguntas…" : "Empezar ahora"}
         </button>
       </div>
     </form>

@@ -5,7 +5,9 @@ import { Lock, Share2 } from "lucide-react";
 import { db } from "@/db";
 import { duenoActual } from "@/lib/dueno";
 import { intentoDe } from "@/lib/evaluacion/evaluacion";
-import { cargarResultado } from "@/lib/evaluacion/resultados";
+import { cargarResultado, cargarRevision } from "@/lib/evaluacion/resultados";
+import { erroresParaExplicar, prioridadesMini } from "@/lib/diagnostico/prioridades-mini";
+import { Enunciado, FichaDatos, Formula } from "@/components/formula";
 import { estadoPlan, incluido, planParaArea } from "@/lib/planes";
 import { BarraRango, porcentaje, Semaforo } from "@/components/semaforo";
 import { CuentaRegresiva } from "@/components/cuenta-regresiva";
@@ -52,15 +54,25 @@ export default async function Resultado({ params }: { params: Promise<{ id: stri
   const mini = i.modo === "mini";
 
   if (mini) {
+    const pesoArea = new Map<string, number>();
+    for (const x of r.subareas) pesoArea.set(x.areaId, (pesoArea.get(x.areaId) ?? 0) + x.peso);
+    const prioridades = prioridadesMini(
+      r.areas.map((a) => ({ areaId: a.r.areaId, nombre: a.nombre, aciertos: a.r.aciertos, presentados: a.r.presentados, peso: pesoArea.get(a.r.areaId) ?? 0, orden: a.orden })),
+    );
+    const revision = await cargarRevision(db, id);
+    const explicados = erroresParaExplicar(
+      revision.filter((x) => x.elegida && !x.correcta),
+      prioridades,
+    );
     return (
       <div className="wrap band pila">
         <span className="pastilla">Mini diagnóstico</span>
-        <h1 style={{ fontSize: "clamp(32px,5vw,56px)" }}>Tu primera consulta</h1>
+        <h1 style={{ fontSize: "clamp(32px,5vw,56px)" }}>Tu mini diagnóstico</h1>
         <p className="lead">Con 3 preguntas por área solo podemos darte una lectura por área. Es un primer vistazo, no un diagnóstico completo.</p>
         <div className="hoja sin-pad">
           <div className="membrete">
             <b>
-              <Latido className="" /> {tema.reporte}
+              <Latido className="" /> Cómo vas en cada área
             </b>
             <span>{formatoFecha(i.enviadoEn!)}</span>
           </div>
@@ -92,9 +104,93 @@ export default async function Resultado({ params }: { params: Promise<{ id: stri
           </table>
         </div>
         <p className="small">{t.aviso.estimacion}</p>
+
+        <section className="hoja pila" aria-labelledby="prioridades-mini">
+          <h2 id="prioridades-mini" style={{ fontSize: 28 }}>
+            {prioridades.length ? `Empieza por ${prioridades[0].nombre}` : "Vas muy bien en todo"}
+          </h2>
+          {prioridades.length ? (
+            <>
+              <p className="small">Lo que más vale en el examen y más fallaste va primero. Con 3 preguntas por área es una primera pista, no un veredicto.</p>
+              <ol className="opciones">
+                {prioridades.map((p) => (
+                  <li key={p.areaId}>
+                    <div className="opcion" style={{ cursor: "default", alignItems: "center" }}>
+                      <span className="burbuja">{p.lugar}</span>
+                      <span style={{ flex: 1 }}>
+                        <b>
+                          {p.lugar === 1 ? "Prioridad 1: " : ""}
+                          {p.nombre}
+                        </b>
+                        <span className="porque">
+                          Vale {p.peso} preguntas del examen · acertaste {p.aciertos} de {p.presentados}
+                        </span>
+                      </span>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </>
+          ) : (
+            <p>Acertaste todas. El diagnóstico completo mide cada subárea y te dice dónde se esconden los puntos que faltan.</p>
+          )}
+        </section>
+
+        {explicados.length > 0 && (
+          <section className="hoja pila" aria-labelledby="porque-mini">
+            <h2 id="porque-mini" style={{ fontSize: 28 }}>
+              El porqué de {explicados.length === 1 ? "tu error" : `${explicados.length} de tus errores`}
+            </h2>
+            <p className="small">Así se ve cada pregunta en la práctica: por qué tu respuesta no era y por qué la correcta sí.</p>
+            {explicados.map((x) => {
+              const tuya = x.opciones.find((o) => o.letra === x.elegida)!;
+              const buena = x.opciones.find((o) => o.correcta)!;
+              return (
+                <article key={x.orden} className="pila" style={{ borderTop: "1px solid var(--linea)", paddingTop: 16 }}>
+                  <span className="small">
+                    {x.subarea} · {x.tema}
+                  </span>
+                  {x.texto && (
+                    <details>
+                      <summary className="btn disc">Ver lectura{x.texto.titulo ? `: ${x.texto.titulo}` : ""}</summary>
+                      <div className="lectura">
+                        {x.texto.cuerpo.split("\n\n").map((p, j) => (
+                          <p key={j}>{p}</p>
+                        ))}
+                      </div>
+                    </details>
+                  )}
+                  <FichaDatos datos={x.datos} />
+                  <Enunciado texto={x.enunciado} />
+                  <ul className="opciones">
+                    {[tuya, buena].map((o) => (
+                      <li key={o.letra}>
+                        <div className={`opcion ${o.correcta ? "correcta" : "incorrecta"}`} style={{ cursor: "default" }}>
+                          <span className="burbuja">{o.letra}</span>
+                          <span>
+                            <Formula texto={o.texto} />
+                            <span className="xs">{o.correcta ? " · la correcta" : " · tu respuesta"}</span>
+                            <span className="porque">
+                              <span className="etiqueta">{o.correcta ? "Por qué sí: " : "Por qué no: "}</span>
+                              <Formula texto={o.argumentacion} />
+                            </span>
+                          </span>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              );
+            })}
+          </section>
+        )}
+
         <div className="hoja pila">
-          <h2 style={{ fontSize: 28 }}>¿Quieres saber qué estudiar primero?</h2>
-          <p>Crea tu cuenta y presenta el diagnóstico completo por secciones. Tienes 3 días del pase completo, sin tarjeta.</p>
+          <h2 style={{ fontSize: 28 }}>{prioridades.length ? `Afina tu prioridad 1 por subárea` : "Mide cada subárea"}</h2>
+          <p>
+            Crea tu cuenta y presenta el diagnóstico completo por secciones: te dice qué subárea de {prioridades.length ? prioridades[0].nombre : "tu examen"} te
+            cuesta más puntos y te arma tu práctica diaria. Tienes 3 días del pase completo, sin tarjeta.
+          </p>
           <div className="fila">
             {i.cuentaId ? (
               <Link href="/diagnostico" className="btn">
