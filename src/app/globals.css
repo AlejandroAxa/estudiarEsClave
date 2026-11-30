@@ -5125,7 +5125,7 @@ main:has(> .joa, > .editorial, > .producto) + .pie {
   margin: 0;
 }
 
-/* Redes: TikTok e Instagram comparten estilo */
+/* Redes: TikTok, YouTube y Facebook comparten estilo */
 .redes-fila {
   display: flex;
   flex-wrap: wrap;
