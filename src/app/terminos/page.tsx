@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import { metaPagina } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Términos de uso" };
+export const metadata: Metadata = metaPagina({ titulo: "Términos de uso", descripcion: "Las condiciones para usar el simulador EXANI-II de Estudiar es Clave: tu cuenta, los planes y el uso del contenido.", ruta: "/terminos" });
 
 /** Borrador. Completar los datos entre corchetes y revisar con un abogado antes de lanzar. */
 export default function Terminos() {

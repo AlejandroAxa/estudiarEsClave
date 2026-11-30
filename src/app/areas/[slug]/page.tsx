@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { jsonLd, ldMigas, metaPagina } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AREAS, TIPOS, areaPorSlug } from "@/lib/areas-exani";
@@ -16,10 +17,12 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const a = areaPorSlug((await params).slug);
   if (!a) return {};
-  return {
-    title: `${a.nombre} en el EXANI-II: temario, bibliografía y pregunta resuelta`,
-    description: `${a.reactivos} reactivos. ${a.lema} Temario por subárea, bibliografía oficial de apoyo y una pregunta original resuelta.`,
-  };
+  return metaPagina({
+    titulo: `${a.nombre} EXANI-II: temario y pregunta resuelta`,
+    descripcion: `${a.nombre} trae ${a.reactivos} reactivos en el EXANI-II. ${a.lema} Temario por subárea, bibliografía de apoyo y una pregunta resuelta paso a paso, gratis.`,
+    ruta: `/areas/${a.slug}`,
+    imagenPropia: true,
+  });
 }
 
 export default async function PaginaArea({ params }: { params: Promise<{ slug: string }> }) {
@@ -33,6 +36,7 @@ export default async function PaginaArea({ params }: { params: Promise<{ slug: s
 
   return (
     <div style={{ "--acento": acentoDe(a.slug) } as React.CSSProperties}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(ldMigas([["Áreas del EXANI-II", "/areas"], [a.nombre, `/areas/${a.slug}`]])) }} />
       <section className="noche band area-hero">
         <div className="wrap area-hero-rejilla" style={{ position: "relative", zIndex: 1 }}>
           <div>

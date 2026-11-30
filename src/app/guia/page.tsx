@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { metaPagina } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { ciclo } from "@/lib/consultas";
@@ -9,11 +10,12 @@ import {
   Marquesina,
 } from "@/components/estilos/editorial";
 
-export const metadata: Metadata = {
-  title: "Guía del EXANI-II para Medicina",
-  description:
-    "Qué evalúa el EXANI-II, cómo se reparte el tiempo y cómo prepararte por subáreas, en un plan sencillo.",
-};
+export const metadata: Metadata = metaPagina({
+  titulo: "Guía del EXANI-II BUAP: qué viene en el examen de admisión",
+  descripcion:
+    "El EXANI-II de la BUAP en corto: cuántas preguntas trae cada área, cuánto tiempo tienes, qué mide de verdad y un plan para prepararte por subáreas. Gratis.",
+  ruta: "/guia",
+});
 export const revalidate = 3600;
 
 const AREAS = [

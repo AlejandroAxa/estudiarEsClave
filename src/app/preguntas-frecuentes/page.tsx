@@ -1,14 +1,20 @@
 import type { Metadata } from "next";
+import { jsonLd, ldPreguntas, metaPagina } from "@/lib/seo";
 import Link from "next/link";
 import { Plus } from "lucide-react";
 import { PREGUNTAS } from "@/textos/preguntas";
 import { HeroEditorial } from "@/components/estilos/editorial";
 
-export const metadata: Metadata = { title: "Preguntas frecuentes" };
+export const metadata: Metadata = metaPagina({
+  titulo: "Preguntas frecuentes sobre el simulador EXANI-II BUAP",
+  descripcion: "Si las preguntas son las del examen real, qué incluye el plan gratis, qué plan te toca según tu carrera y cómo es el examen de admisión de la BUAP.",
+  ruta: "/preguntas-frecuentes",
+});
 
 export default function Preguntas() {
   return (
     <div className="editorial">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(ldPreguntas(PREGUNTAS.map(([p, r]) => ({ p, r })))) }} />
       <HeroEditorial
         ceja="Resolución de dudas"
         titulo={
