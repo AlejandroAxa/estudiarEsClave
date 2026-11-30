@@ -3356,32 +3356,6 @@ main:has(> .joa, > .editorial, > .producto) + .pie {
   margin-top: 28px;
 }
 
-/* Foto a todo lo ancho entre secciones */
-.joa-foto {
-  margin: 0;
-  background: var(--j-negro);
-  color: var(--j-claro);
-}
-.joa-foto img {
-  display: block;
-  width: 100%;
-  height: clamp(320px, 62vw, 760px);
-  object-fit: cover;
-  object-position: 50% 40%;
-}
-.joa-foto figcaption {
-  display: flex;
-  gap: 8px 32px;
-  flex-wrap: wrap;
-  align-items: baseline;
-  padding-block: 22px 26px;
-  font-size: 15px;
-  color: #c3d0d8;
-}
-.joa-foto figcaption .joa-etiqueta {
-  margin: 0;
-}
-
 /* Guía: foto junto a los pasos del método */
 .ed-con-foto {
   display: grid;
