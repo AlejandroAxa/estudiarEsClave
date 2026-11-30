@@ -14,6 +14,7 @@ import { Fases } from "@/components/portada/fases";
 import { Arranque } from "@/components/portada/arranque";
 import { BarraAvance } from "@/components/portada/navegacion";
 import { FranjaCampus } from "@/components/portada/campus";
+import { BotonFlotanteMini } from "@/components/portada/boton-flotante";
 import { FotoArena } from "@/components/foto-arena";
 import { BotonFacebook } from "@/components/boton-facebook";
 import { BotonTikTok } from "@/components/boton-tiktok";
@@ -134,7 +135,7 @@ export default async function Portada() {
         <div className="wrap">
           <h2 className="joa-etiqueta">_manifiesto</h2>
           <p className="joa-frase">
-            Practicar visto como <em>el lugar</em> donde un aspirante
+            <em>El lugar</em> donde un aspirante
             <br /> deja de <em>adivinar.</em>
           </p>
           <ul className="joa-nube" aria-label="Lo que encuentras aquí">
@@ -375,6 +376,7 @@ export default async function Portada() {
       </section>
 
       <BarraAvance />
+      <BotonFlotanteMini />
     </div>
   );
 }

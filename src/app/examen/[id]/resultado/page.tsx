@@ -67,12 +67,12 @@ export default async function Resultado({ params }: { params: Promise<{ id: stri
     return (
       <div className="wrap band pila">
         <span className="pastilla">Mini diagnóstico</span>
-        <h1 style={{ fontSize: "clamp(32px,5vw,56px)" }}>Tu primera consulta</h1>
+        <h1 style={{ fontSize: "clamp(32px,5vw,56px)" }}>Tu mini diagnóstico</h1>
         <p className="lead">Con 3 preguntas por área solo podemos darte una lectura por área. Es un primer vistazo, no un diagnóstico completo.</p>
         <div className="hoja sin-pad">
           <div className="membrete">
             <b>
-              <Latido className="" /> {tema.reporte}
+              <Latido className="" /> Cómo vas en cada área
             </b>
             <span>{formatoFecha(i.enviadoEn!)}</span>
           </div>

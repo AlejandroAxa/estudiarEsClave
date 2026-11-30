@@ -806,6 +806,23 @@ textarea:focus {
   border-bottom: 1px solid var(--linea);
   padding: 10px 0;
 }
+/* Anterior / Siguiente siempre a la vista, también en laptops de 768 px de alto. */
+.navegacion-examen {
+  position: sticky;
+  bottom: 0;
+  z-index: 15;
+  margin-top: 24px;
+  padding: 12px 0;
+  background: var(--papel);
+  border-top: 1px solid var(--linea);
+}
+/* Durante un examen (no en la práctica) no se muestra el menú del sitio ni el pie,
+   para que nadie se salga por accidente. El logo sigue llevando al inicio. */
+body:has(.modo-examen) .cabeza nav.principal,
+body:has(.modo-examen) .cabeza .menu-movil,
+body:has(.modo-examen) .pie {
+  display: none;
+}
 .reloj {
   font-family: var(--disp);
   font-weight: 800;
@@ -2567,7 +2584,16 @@ textarea:focus {
     position: static;
   }
   .joa-casos {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .joa-caso-imagen {
+    aspect-ratio: 4 / 3;
+  }
+  .joa-caso-pie {
+    flex-direction: column;
+    gap: 2px;
+    font-size: 13px;
   }
   .joa-precios,
   .joa-precios.tres {
@@ -5037,16 +5063,18 @@ main:has(> .joa, > .editorial, > .producto) + .pie {
   height: clamp(200px, 24vw, 360px);
   object-fit: cover;
 }
-.joa-franja figcaption {
+.joa-franja figcaption,
+.joa-franja p {
   display: flex;
   gap: 8px 32px;
   flex-wrap: wrap;
   align-items: baseline;
+  margin-block: 0;
   padding-block: 22px 26px;
   font-size: 15px;
   color: #c3d0d8;
 }
-.joa-franja figcaption .joa-etiqueta {
+.joa-franja .joa-etiqueta {
   margin: 0;
 }
 
@@ -6056,4 +6084,34 @@ main:has(> .joa, > .editorial, > .producto) + .pie {
   pointer-events: none;
   -webkit-mask-image: linear-gradient(180deg, #000 35%, transparent 100%);
   mask-image: linear-gradient(180deg, #000 35%, transparent 100%);
+}
+
+/* Portada en celular: botón del mini abajo, después del titular */
+.boton-flotante-mini {
+  display: none;
+}
+@media (max-width: 760px) {
+  .boton-flotante-mini {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 35;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    background: color-mix(in srgb, var(--ciruela) 96%, transparent);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    color: #c3d0d8;
+    transform: translateY(110%);
+    transition: transform 0.25s ease;
+  }
+  .boton-flotante-mini[data-visible="true"] {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .boton-flotante-mini {
+    transition: none;
+  }
 }
