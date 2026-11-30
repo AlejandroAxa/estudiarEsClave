@@ -6037,3 +6037,23 @@ main:has(> .joa, > .editorial, > .producto) + .pie {
 #areas.joa-negro .joa-caso-dato {
   color: #8fa1ab;
 }
+
+/* Temarios: foto en transparencia detrás del encabezado */
+.band-con-fondo {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.band-fondo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+  opacity: 0.28;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(180deg, #000 35%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 35%, transparent 100%);
+}

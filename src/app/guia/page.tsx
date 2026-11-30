@@ -76,6 +76,7 @@ export default async function Guia() {
     <div className="editorial">
       <HeroEditorial
         ceja="Guía del sustentante, en corto"
+        fondo={{ src: "/imagenes/guia-buap.webp", ancho: 1600, alto: 1067 }}
         titulo={
           <>
             Cómo es
