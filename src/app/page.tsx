@@ -161,7 +161,7 @@ export default async function Portada() {
             <div>
               <h2 className="joa-etiqueta">_áreas</h2>
               <p className="joa-titulo">
-                Cuatro áreas, <em>un mismo</em> examen.
+                Cuatro áreas, <em>cada una</em> con su examen.
               </p>
             </div>
             <Link href="/carreras" className="joa-enlace">

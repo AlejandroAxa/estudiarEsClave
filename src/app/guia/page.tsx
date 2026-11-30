@@ -60,7 +60,7 @@ const PLAN: [string, string][] = [
   ],
   [
     "Practica poco y diario.",
-    "Quince preguntas al día rinden más que tres horas el domingo. La racha está para eso.",
+    "Diez preguntas al día rinden más que tres horas el domingo. La racha está para eso.",
   ],
   [
     "Repasa tus errores.",
@@ -185,7 +185,7 @@ export default async function Guia() {
             ¿Listo para saber <span className="ed-acento">dónde estás?</span>
           </h2>
           <p className="ed-intro">
-            Dieciocho preguntas, veinte minutos y sin registrarte.
+            Quince preguntas (18 si vas por Medicina), veinte minutos y sin registrarte.
           </p>
           <div className="fila" style={{ justifyContent: "center" }}>
             <Link className="ed-boton" href="/mini">

@@ -9,6 +9,7 @@ import { estadoPlan } from "@/lib/planes";
 import { formatoFecha, pesos } from "@/lib/fechas";
 import { PLANES_AREA, planDeRuta, SKU_BASICO, SKU_MEDICINA } from "@/lib/planes-area";
 import { totalCarreras } from "@/lib/areas-generales";
+import { tienePaginaPropia } from "@/lib/carreras";
 import { PedirFamilia } from "./familia";
 import { Brillos, LineaTiempo } from "@/components/estilos/producto";
 import { BuscaTuPlan } from "@/components/busca-tu-plan";
@@ -97,7 +98,7 @@ export default async function Planes({
   const otros = productos.filter((p) => p.sku !== SKU_BASICO && !tarjetas.some((t) => t.p.sku === p.sku));
   const buscables = [
     ...PLANES_AREA.filter((pa) => porSku.has(pa.sku)).flatMap((pa) =>
-      pa.area.grupos.flatMap((g) => g.carreras.map((carrera) => ({ carrera, plan: porSku.get(pa.sku)!.p.nombre, sku: pa.sku, area: pa.area.nombre }))),
+      pa.area.grupos.flatMap((g) => g.carreras.filter((c) => !tienePaginaPropia(c)).map((carrera) => ({ carrera, plan: porSku.get(pa.sku)!.p.nombre, sku: pa.sku, area: pa.area.nombre }))),
     ),
     ...(porSku.get(SKU_MEDICINA) ? [{ carrera: "Medicina (Médico Cirujano)", plan: porSku.get(SKU_MEDICINA)!.p.nombre, sku: SKU_MEDICINA, area: "Evaluación de Ingreso al Programa de Medicina" }] : []),
   ].sort((a, b) => a.carrera.localeCompare(b.carrera, "es"));

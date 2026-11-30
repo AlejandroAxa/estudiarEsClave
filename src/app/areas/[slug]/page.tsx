@@ -230,7 +230,7 @@ export default async function PaginaArea({ params }: { params: Promise<{ slug: s
 
           <div className="fila" style={{ marginTop: 32 }}>
             <Link className="btn" href="/mini">
-              Hacer 18 preguntas sin registrarme
+              Hacer el mini diagnóstico gratis
             </Link>
             <Link className="btn sec" href="/entrar">
               Crear cuenta y hacer el diagnóstico
