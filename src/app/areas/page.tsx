@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import {
   AREAS,
@@ -53,7 +54,16 @@ export default function Areas() {
   return (
     <div className="producto">
       <Brillos />
-      <section className="band">
+      <section className="band band-con-fondo">
+        <Image
+          className="band-fondo"
+          src="/imagenes/temarios-ccu.webp"
+          alt=""
+          width={1174}
+          height={719}
+          sizes="100vw"
+          priority
+        />
         <div className="wrap pila">
           <span className="kp-chip">
             <i aria-hidden /> BUAP 2026 · 190 reactivos · hasta 5 horas
