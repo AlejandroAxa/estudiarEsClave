@@ -5987,3 +5987,32 @@ main:has(> .joa, > .editorial, > .producto) + .pie {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+/* Foto de la Arena BUAP a todo lo ancho (portada y páginas de áreas y carreras) */
+.foto-arena {
+  margin: 0;
+  background: #070c0e;
+  color: #f1f3f4;
+}
+.foto-arena img {
+  display: block;
+  width: 100%;
+  height: clamp(260px, 52vw, 680px);
+  object-fit: cover;
+  object-position: 50% 55%;
+}
+.foto-arena figcaption {
+  display: flex;
+  gap: 8px 32px;
+  flex-wrap: wrap;
+  align-items: baseline;
+  padding-block: 22px 26px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #c3d0d8;
+}
+.foto-arena-etiqueta {
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  color: #8fa1ab;
+}

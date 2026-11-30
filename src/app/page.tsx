@@ -14,6 +14,7 @@ import { Fases } from "@/components/portada/fases";
 import { Arranque } from "@/components/portada/arranque";
 import { BarraAvance } from "@/components/portada/navegacion";
 import { FranjaCampus } from "@/components/portada/campus";
+import { FotoArena } from "@/components/foto-arena";
 import { BotonFacebook } from "@/components/boton-facebook";
 import { BotonTikTok } from "@/components/boton-tiktok";
 import { BotonYouTube } from "@/components/boton-youtube";
@@ -141,7 +142,9 @@ export default async function Portada() {
         </div>
       </section>
 
-      <section className="joa-claro joa-borde" id="areas">
+      <FotoArena />
+
+      <section className="joa-claro" id="areas">
         <div className="wrap">
           <div className="joa-cabecera">
             <div>

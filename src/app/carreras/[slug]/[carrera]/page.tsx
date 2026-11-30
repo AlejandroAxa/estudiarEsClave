@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { FotoArena } from "@/components/foto-arena";
 import { planDeRuta } from "@/lib/planes-area";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -139,6 +140,8 @@ export default async function PaginaCarrera({ params }: Params) {
           </dl>
         </div>
       </section>
+
+      <FotoArena />
 
       <section className="band" id="examen">
         <div className="wrap carrera-dos">
