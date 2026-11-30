@@ -1,11 +1,7 @@
 import Image from "next/image";
 
 /** Foto a todo lo ancho de la Arena BUAP, para las páginas de entrada. */
-export function FotoArena({
-  texto = "Ahí es a donde vas. Practica hoy para llegar al examen sabiendo qué te toca estudiar.",
-}: {
-  texto?: string;
-}) {
+export function FotoArena() {
   return (
     <figure className="foto-arena">
       <Image
@@ -15,13 +11,6 @@ export function FotoArena({
         height={1000}
         sizes="100vw"
       />
-      <figcaption className="wrap">
-        <span className="foto-arena-etiqueta">_tu_meta</span>
-        <span>
-          {texto} Estudiar es Clave es un simulador independiente: no está
-          afiliado a la BUAP ni al CENEVAL.
-        </span>
-      </figcaption>
     </figure>
   );
 }

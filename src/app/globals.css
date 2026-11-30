@@ -6001,18 +6001,39 @@ main:has(> .joa, > .editorial, > .producto) + .pie {
   object-fit: cover;
   object-position: 50% 55%;
 }
-.foto-arena figcaption {
-  display: flex;
-  gap: 8px 32px;
-  flex-wrap: wrap;
-  align-items: baseline;
-  padding-block: 22px 26px;
-  font-size: 15px;
-  line-height: 1.5;
-  color: #c3d0d8;
+
+/* Encabezado editorial con foto en transparencia detrás */
+.ed-hero-con-fondo {
+  isolation: isolate;
 }
-.foto-arena-etiqueta {
-  font-size: 13px;
-  letter-spacing: 0.02em;
+.ed-hero-fondo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 45%;
+  opacity: 0.3;
+  pointer-events: none;
+}
+.ed-hero-con-fondo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(4, 18, 28, 0.35), rgba(4, 18, 28, 0.85));
+  pointer-events: none;
+}
+.ed-hero-con-fondo .wrap {
+  position: relative;
+}
+
+/* Portada: las tarjetas de áreas son oscuras, así que la sección también */
+#areas.joa-negro .joa-caso-imagen {
+  background: #0f181c;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+#areas.joa-negro .joa-caso-dato {
   color: #8fa1ab;
 }

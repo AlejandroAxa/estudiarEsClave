@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 /**
  * Piezas del estilo «editorial» (referencia: infinityideas.studio): ceja en
  * píldora, titulares en mayúsculas con mucho aire entre letras, una franja de
@@ -9,16 +11,30 @@ export function HeroEditorial({
   titulo,
   sub,
   cifras = [],
+  fondo,
   children,
 }: {
   ceja: string;
   titulo: React.ReactNode;
   sub?: React.ReactNode;
   cifras?: [string, string][];
+  /** Foto opcional detrás del encabezado, en transparencia. */
+  fondo?: { src: string; ancho: number; alto: number };
   children?: React.ReactNode;
 }) {
   return (
-    <section className="ed-hero">
+    <section className={fondo ? "ed-hero ed-hero-con-fondo" : "ed-hero"}>
+      {fondo && (
+        <Image
+          className="ed-hero-fondo"
+          src={fondo.src}
+          alt=""
+          width={fondo.ancho}
+          height={fondo.alto}
+          sizes="100vw"
+          priority
+        />
+      )}
       <div className="wrap">
         <span className="ed-ceja">{ceja}</span>
         <h1 className="ed-h1">{titulo}</h1>
