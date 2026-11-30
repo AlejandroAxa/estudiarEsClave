@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { FotoArena } from "@/components/foto-arena";
 import { planDeRuta } from "@/lib/planes-area";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -73,6 +74,8 @@ export default async function PaginaAreaGeneral({ params }: { params: Promise<{ 
           <DibujoMotivo tema={a.tema} acento={a.acento} />
         </div>
       </section>
+
+      <FotoArena />
 
       <section className="band" id="carreras">
         <div className="wrap pila">
