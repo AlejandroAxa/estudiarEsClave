@@ -142,24 +142,7 @@ export default async function Portada() {
         </div>
       </section>
 
-      <figure className="joa-foto">
-        <Image
-          src="/imagenes/aspirantes.webp"
-          alt="Cuatro estudiantes sentados en las escaleras de un edificio, sonriendo y haciendo la señal de amor y paz"
-          width={1600}
-          height={1066}
-          sizes="100vw"
-        />
-        <figcaption className="wrap">
-          <span className="joa-etiqueta">_aspirantes</span>
-          <span>
-            Para quien ya sabe a qué carrera va y quiere llegar al examen
-            sabiendo qué le toca estudiar.
-          </span>
-        </figcaption>
-      </figure>
-
-      <section className="joa-claro" id="areas">
+      <section className="joa-claro joa-borde" id="areas">
         <div className="wrap">
           <div className="joa-cabecera">
             <div>
