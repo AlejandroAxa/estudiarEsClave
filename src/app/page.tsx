@@ -144,7 +144,7 @@ export default async function Portada() {
 
       <FotoArena />
 
-      <section className="joa-claro" id="areas">
+      <section className="joa-negro" id="areas">
         <div className="wrap">
           <div className="joa-cabecera">
             <div>

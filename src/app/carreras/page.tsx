@@ -39,6 +39,7 @@ export default function AreasGenerales() {
             Tu carrera <u>decide tu examen</u>
           </>
         }
+        fondo={{ src: "/imagenes/arena-buap.webp", ancho: 1500, alto: 1000 }}
         cifras={[
           ["4", "Áreas de conocimiento"],
           [String(carreras.length), "Licenciaturas"],
