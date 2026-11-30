@@ -34,96 +34,127 @@ export default async function PaginaArea({ params }: { params: Promise<{ slug: s
   const relacionadas = a.relacionadas.map(areaPorSlug).filter((x) => x !== undefined);
   const letras = ["A", "B", "C"];
 
+  const dos = (n: number) => String(n).padStart(2, "0");
+  const cuenta = a.tipo === "diagnostica" ? "No cuenta" : "Sí cuenta";
+  const temasTotales = a.subareas.reduce((n, s) => n + s.temario.length, 0);
+
   return (
-    <div style={{ "--acento": acentoDe(a.slug) } as React.CSSProperties}>
+    <div className="al" style={{ "--acento": acentoDe(a.slug) } as React.CSSProperties}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(ldMigas([["Áreas del EXANI-II", "/areas"], [a.nombre, `/areas/${a.slug}`]])) }} />
-      <section className="noche band area-hero">
+
+      {/* 1. Encabezado: qué es, cuánto pesa y qué hacer */}
+      <section className="noche area-hero al-hero">
         <div className="wrap area-hero-rejilla" style={{ position: "relative", zIndex: 1 }}>
           <div>
-          <nav className="migas" aria-label="Ruta">
-            <Link href="/areas">Áreas del EXANI-II</Link> <span aria-hidden>/</span> <span>{a.nombre}</span>
-          </nav>
-          <div className="fila" style={{ marginTop: 18 }}>
-            <span className="pastilla oscura">{tipo.nombre}</span>
-            <span className="pastilla oscura">{a.reactivos} reactivos</span>
-          </div>
-          <div className="area-titulo">
-            <span className="area-icono">
-              <IconoArea nombre={a.icono} size={40} color="var(--acento)" />
-            </span>
-            <h1>{a.nombre}</h1>
-          </div>
-          <p className="disp area-lema">{a.lema}</p>
-          <p className="lead" style={{ maxWidth: "60ch" }}>
-            {a.definicion}
-          </p>
-          <dl className="area-cifras">
-            <div>
-              <dt>Reactivos</dt>
-              <dd>{a.reactivos}</dd>
+            <nav className="migas" aria-label="Ruta">
+              <Link href="/areas">Áreas del EXANI-II</Link> <span aria-hidden>/</span> <span>{a.nombre}</span>
+            </nav>
+            <p className="al-ceja" style={{ marginTop: 22 }}>
+              <i aria-hidden /> {tipo.nombre}
+            </p>
+            <div className="area-titulo">
+              <span className="area-icono">
+                <IconoArea nombre={a.icono} size={34} color="var(--acento)" />
+              </span>
+              <h1>{a.nombre}</h1>
             </div>
-            <div>
-              <dt>Subáreas</dt>
-              <dd>{a.subareas.length}</dd>
+            <p className="disp area-lema">{a.lema}</p>
+            <p className="lead al-def">{a.definicion}</p>
+            <div className="fila al-acciones">
+              <Link className="btn" href="/mini">
+                Hacer el mini diagnóstico gratis
+              </Link>
+              <a className="btn sec" href="#temario">
+                Ver el temario
+              </a>
             </div>
-            <div>
-              <dt>Puntaje global</dt>
-              <dd>{a.tipo === "diagnostica" ? "No cuenta" : "Sí cuenta"}</dd>
-            </div>
-          </dl>
-          <p className="small" style={{ marginTop: 12 }}>
-            {tipo.nota}
-          </p>
           </div>
           <IlustracionArea slug={a.slug} />
         </div>
         <TrazoArea slug={a.slug} />
       </section>
 
-      <section className="band">
-        <div className="wrap pila">
-          <h2>Cómo se reparte</h2>
-          <div className="hoja sin-pad">
-            <div className="membrete">
-              <b>
-                <IconoArea nombre={a.icono} size={20} color="var(--lc)" /> Expediente · {a.nombre}
-              </b>
-              <span>{a.ejemploGuia ? "Fuente: Guía para el sustentante, CENEVAL 2025" : "Fuente: CENEVAL para la BUAP, 2026"}</span>
-            </div>
-            <div className="desplazable">
-              <table className="lab">
-                <thead>
-                  <tr>
-                    <th scope="col">Subárea</th>
-                    <th scope="col" className="solo-ancho">Temas</th>
-                    <th scope="col">Reactivos</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {a.subareas.map((s) => (
-                    <tr key={s.nombre}>
-                      <td style={{ fontWeight: 700 }}>{s.nombre}</td>
-                      <td className="small solo-ancho">{s.temas.join(" · ")}</td>
-                      <td className="num">
-                        <span className="peso">
-                          <span className="peso-barra" style={{ width: `${(s.reactivos / max) * 100}%` }} />
-                        </span>
-                        {s.reactivos}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+      {/* 2. Franja de cifras */}
+      <div className="wrap al-franja-wrap">
+        <dl className="al-franja">
+          <div>
+            <dt>reactivos</dt>
+            <dd>{a.reactivos}</dd>
           </div>
+          <div>
+            <dt>{a.subareas.length === 1 ? "subárea" : "subáreas"}</dt>
+            <dd>{a.subareas.length}</dd>
+          </div>
+          <div>
+            <dt>temas</dt>
+            <dd>{temasTotales}</dd>
+          </div>
+          <div>
+            <dt>en el puntaje global</dt>
+            <dd className="al-texto">{cuenta}</dd>
+          </div>
+        </dl>
+        <p className="xs al-nota">{tipo.nota}</p>
+      </div>
 
-          <h2 style={{ marginTop: 48 }}>Temario</h2>
-          <div className="rejilla-2">
+      <nav className="wrap al-indice" aria-label="En esta página">
+        <a href="#reparto">Reparto</a>
+        <a href="#temario">Temario</a>
+        <a href="#pregunta">Pregunta resuelta</a>
+        <a href="#estudiar">Cómo estudiarla</a>
+        <a href="#bibliografia">Bibliografía</a>
+      </nav>
+
+      {/* 3. Reparto por subárea */}
+      <section className="al-seccion" id="reparto">
+        <div className="wrap">
+          <header className="al-cabeza">
+            <p className="al-ceja">
+              <i aria-hidden /> Cómo se reparte
+            </p>
+            <h2>
+              {a.reactivos} reactivos en {a.subareas.length} {a.subareas.length === 1 ? "subárea" : "subáreas"}
+            </h2>
+            <p className="small">{a.ejemploGuia ? "Fuente: Guía para el sustentante, CENEVAL 2025." : "Fuente: CENEVAL para la BUAP, 2026."}</p>
+          </header>
+          <ol className="al-reparto">
             {a.subareas.map((s, i) => (
-              <article key={s.nombre} className="hoja temario">
-                <span className="xs">Subárea {i + 1}</span>
+              <li key={s.nombre} className="al-tarjeta">
+                <div className="al-reparto-cifra">
+                  <span className="cifra">{s.reactivos}</span>
+                  <span className="xs">reactivos</span>
+                </div>
+                <div>
+                  <span className="al-num">{dos(i + 1)}</span>
+                  <h3>{s.nombre}</h3>
+                  <span className="al-barra" aria-hidden>
+                    <span style={{ width: `${(s.reactivos / max) * 100}%` }} />
+                  </span>
+                  <p className="small" style={{ margin: 0 }}>
+                    {s.temas.join(" · ")}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* 4. Temario */}
+      <section className="al-seccion al-alterna" id="temario">
+        <div className="wrap">
+          <header className="al-cabeza">
+            <p className="al-ceja">
+              <i aria-hidden /> Temario
+            </p>
+            <h2>Lo que tienes que dominar</h2>
+          </header>
+          <div className="al-temario">
+            {a.subareas.map((s, i) => (
+              <article key={s.nombre} className="al-tarjeta">
+                <span className="al-num">Subárea {dos(i + 1)}</span>
                 <h3>{s.nombre}</h3>
-                <ul>
+                <ul className="al-lista">
                   {s.temario.map((t) => (
                     <li key={t}>{t}</li>
                   ))}
@@ -134,11 +165,48 @@ export default async function PaginaArea({ params }: { params: Promise<{ slug: s
         </div>
       </section>
 
-      <section className="band" style={{ paddingTop: 0 }}>
-        <div className="angosto pila">
-          <h2 className="h2-corto">Una pregunta para que veas el estilo</h2>
-          <article className="hoja pila">
-            <span className="membrete">Pregunta original · {a.nombre}</span>
+      {/* 5. Pregunta resuelta */}
+      <section className="al-seccion" id="pregunta">
+        <div className="wrap al-dividida">
+          <header className="al-cabeza al-pegada">
+            <p className="al-ceja">
+              <i aria-hidden /> Pregunta resuelta
+            </p>
+            <h2>Así se ve una pregunta de {a.nombre}</h2>
+            <p className="small">Es original de Estudiar es Clave, con el mismo formato del examen: tres opciones y una sola correcta. Abajo de cada opción va por qué sí o por qué no.</p>
+            {a.ejemploGuia ? (
+              <aside className="al-aviso">
+                <b>En la guía oficial</b>
+                <p className="small">
+                  El ejemplo del CENEVAL para esta área está en las páginas {a.ejemploGuia.paginas} de la <i>Guía para el sustentante EXANI-II</i> (junio de
+                  2025): {a.ejemploGuia.resumen}
+                </p>
+                <p className="xs" style={{ marginBottom: 0 }}>
+                  No reproducimos las preguntas de la guía. Consúltala gratis en el sitio del CENEVAL.
+                </p>
+              </aside>
+            ) : a.fuente ? (
+              <aside className="al-aviso">
+                <b>Fuente oficial</b>
+                <p className="small">
+                  {a.fuente.url ? (
+                    <a href={a.fuente.url} target="_blank" rel="noopener noreferrer">
+                      {a.fuente.titulo}
+                    </a>
+                  ) : (
+                    a.fuente.titulo
+                  )}
+                  . {a.fuente.ejemplos}
+                </p>
+                {a.fuente.nota && <p className="small">{a.fuente.nota}</p>}
+                <p className="xs" style={{ marginBottom: 0 }}>
+                  No reproducimos las preguntas del CENEVAL. Consulta el temario gratis en su sitio.
+                </p>
+              </aside>
+            ) : null}
+          </header>
+          <article className="al-tarjeta pila al-pregunta">
+            <span className="al-num">Pregunta original · {a.nombre}</span>
             {a.muestra.contexto && <blockquote className="contexto">{a.muestra.contexto}</blockquote>}
             <p className="pregunta">{a.muestra.enunciado}</p>
             <ol className="opciones">
@@ -149,8 +217,14 @@ export default async function PaginaArea({ params }: { params: Promise<{ slug: s
                   </span>
                   <span>
                     {o.texto}
-                    {o.correcta && <span className="sem ok" style={{ marginLeft: 8 }}>Correcta</span>}
-                    <span className="porque" style={{ display: "block" }}>{o.porque}</span>
+                    {o.correcta && (
+                      <span className="sem ok" style={{ marginLeft: 8 }}>
+                        Correcta
+                      </span>
+                    )}
+                    <span className="porque" style={{ display: "block" }}>
+                      {o.porque}
+                    </span>
                   </span>
                 </li>
               ))}
@@ -159,58 +233,56 @@ export default async function PaginaArea({ params }: { params: Promise<{ slug: s
               <b>Por qué:</b> {a.muestra.explicacion}
             </div>
           </article>
+        </div>
+      </section>
 
-          {a.ejemploGuia ? (
-            <aside className="hoja guia-oficial">
-              <h3>En la guía oficial</h3>
-              <p className="small">
-                El ejemplo del CENEVAL para esta área está en las páginas {a.ejemploGuia.paginas} de la <i>Guía para el sustentante EXANI-II</i> (junio
-                de 2025): {a.ejemploGuia.resumen}
-              </p>
-              <p className="xs" style={{ marginBottom: 0 }}>
-                No reproducimos las preguntas de la guía. Consúltala gratis en el sitio del CENEVAL.
-              </p>
-            </aside>
-          ) : a.fuente ? (
-            <aside className="hoja guia-oficial">
-              <h3>Fuente oficial</h3>
-              <p className="small">
-                {a.fuente.url ? (
-                  <a href={a.fuente.url} target="_blank" rel="noopener noreferrer">
-                    {a.fuente.titulo}
-                  </a>
-                ) : (
-                  a.fuente.titulo
-                )}
-                . {a.fuente.ejemplos}
-              </p>
-              {a.fuente.nota && <p className="small">{a.fuente.nota}</p>}
-              <p className="xs" style={{ marginBottom: 0 }}>
-                No reproducimos las preguntas del CENEVAL. Consulta el temario gratis en su sitio.
-              </p>
-            </aside>
-          ) : null}
-
-          <h2 className="h2-corto" style={{ marginTop: 40 }}>Cómo estudiarla</h2>
-          <ul className="consejos">
-            {a.consejo.map((c) => (
-              <li key={c}>{c}</li>
+      {/* 6. Cómo estudiarla, en pasos */}
+      <section className="al-seccion al-alterna" id="estudiar">
+        <div className="wrap">
+          <header className="al-cabeza">
+            <p className="al-ceja">
+              <i aria-hidden /> Cómo estudiarla
+            </p>
+            <h2>{a.consejo.length === 1 ? "Un consejo" : `${a.consejo.length} consejos`} antes de empezar</h2>
+          </header>
+          <ol className="al-pasos">
+            {a.consejo.map((c, i) => (
+              <li key={c} className="al-tarjeta">
+                <span className="al-paso-num cifra" aria-hidden>
+                  {i + 1}
+                </span>
+                <p>{c}</p>
+              </li>
             ))}
-          </ul>
-          {areaGeneralPorSlug(a.slug) && (
-            <p>
-              <Link href={`/carreras/${a.slug}`}>Ver las carreras de esta área y hacer su diagnóstico</Link>
-            </p>
+          </ol>
+          {(a.carreras || areaGeneralPorSlug(a.slug)) && (
+            <div className="al-tarjeta al-carreras">
+              {a.carreras && (
+                <p style={{ margin: 0 }}>
+                  <b>Suele pedirse en:</b> {a.carreras} <span className="small">Tu universidad decide los módulos: revísalo en su convocatoria.</span>
+                </p>
+              )}
+              {areaGeneralPorSlug(a.slug) && (
+                <Link className="btn sec chico" href={`/carreras/${a.slug}`}>
+                  Ver las carreras y su diagnóstico
+                </Link>
+              )}
+            </div>
           )}
-          {a.carreras && (
-            <p className="small">
-              <b>Suele pedirse en:</b> {a.carreras} Tu universidad decide los módulos: revísalo en su convocatoria.
-            </p>
-          )}
+        </div>
+      </section>
 
-          <h2 className="h2-corto" style={{ marginTop: 40 }}>Bibliografía de apoyo</h2>
+      {/* 7. Bibliografía como preguntas frecuentes */}
+      <section className="al-seccion" id="bibliografia">
+        <div className="wrap al-dividida">
+          <header className="al-cabeza">
+            <p className="al-ceja">
+              <i aria-hidden /> Bibliografía de apoyo
+            </p>
+            <h2>Con qué libros estudiar</h2>
+          </header>
           {bib.length > 0 ? (
-            <details className="hoja bibliografia">
+            <details className="al-tarjeta al-acordeon">
               <summary>
                 {bib.length} {bib.length === 1 ? "referencia recomendada" : "referencias recomendadas"} por el CENEVAL{a.ejemploGuia ? "" : " en el temario de la BUAP"}
               </summary>
@@ -221,40 +293,68 @@ export default async function PaginaArea({ params }: { params: Promise<{ slug: s
               </ol>
             </details>
           ) : (
-            <p className="small">
+            <p className="al-tarjeta small" style={{ margin: 0 }}>
               {a.slug === "comprension-lectora"
                 ? "La guía no recomienda bibliografía para esta área: no evalúa contenidos, sino tu habilidad para leer textos variados. Lo que más ayuda es leer seguido y de todo."
                 : "El CENEVAL todavía no publica bibliografía para esta área. La agregaremos en cuanto salga el temario oficial."}
             </p>
           )}
+        </div>
+      </section>
 
-          <div className="fila" style={{ marginTop: 32 }}>
-            <Link className="btn" href="/mini">
-              Hacer el mini diagnóstico gratis
-            </Link>
-            <Link className="btn sec" href="/entrar">
-              Crear cuenta y hacer el diagnóstico
-            </Link>
+      {/* 8. Cierre */}
+      <section className="noche al-cierre">
+        <div className="wrap">
+          <div className="al-cierre-caja">
+            <div>
+              <p className="al-ceja">
+                <i aria-hidden /> Siguiente paso
+              </p>
+              <h2>Mide cómo vas en {a.nombre}</h2>
+              <p className="lead" style={{ margin: 0 }}>
+                El mini diagnóstico toma 20 minutos y no pide registro. Con cuenta, el diagnóstico completo te da tus prioridades por subárea.
+              </p>
+            </div>
+            <div className="al-cierre-botones">
+              <Link className="btn" href="/mini">
+                Hacer el mini diagnóstico gratis
+              </Link>
+              <Link className="btn sec" href="/entrar">
+                Crear cuenta y hacer el diagnóstico
+              </Link>
+            </div>
           </div>
 
           {relacionadas.length > 0 && (
-            <nav aria-label="Áreas relacionadas" style={{ marginTop: 32 }}>
-              <p className="small" style={{ marginBottom: 8 }}>
-                También te puede servir:
+            <nav aria-label="Áreas relacionadas" className="al-relacionadas">
+              <p className="al-ceja">
+                <i aria-hidden /> También te puede servir
               </p>
-              <div className="fila">
+              <div className="al-rel-rejilla">
                 {relacionadas.map((r) => (
-                  <Link key={r.slug} href={`/areas/${r.slug}`} className="pastilla enlace">
-                    <IconoArea nombre={r.icono} size={16} /> {r.nombre}
+                  <Link key={r.slug} href={`/areas/${r.slug}`} className="al-rel">
+                    <IconoArea nombre={r.icono} size={22} color="var(--lila)" />
+                    <span>
+                      <b>{r.nombre}</b>
+                      <span className="xs">{r.reactivos} reactivos</span>
+                    </span>
+                    <span aria-hidden>→</span>
                   </Link>
                 ))}
-                <Link href="/areas" className="pastilla enlace">
-                  Todas las áreas
+                <Link href="/areas" className="al-rel">
+                  <IconoArea nombre="BookOpen" size={22} color="var(--lila)" />
+                  <span>
+                    <b>Todas las áreas</b>
+                    <span className="xs">Temario completo</span>
+                  </span>
+                  <span aria-hidden>→</span>
                 </Link>
               </div>
             </nav>
           )}
-          <p className="xs">Estudiar es Clave no tiene relación con el CENEVAL. Las preguntas de esta página son originales.</p>
+          <p className="xs" style={{ marginTop: 32, marginBottom: 0 }}>
+            Estudiar es Clave no tiene relación con el CENEVAL. Las preguntas de esta página son originales.
+          </p>
         </div>
       </section>
     </div>
