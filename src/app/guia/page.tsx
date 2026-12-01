@@ -138,7 +138,7 @@ export default async function Guia() {
             </Link>{" "}
             o{" "}
             <Link href="/areas">
-              Ve el temario, la bibliografía y una pregunta resuelta de cada
+              ve el temario, la bibliografía y una pregunta resuelta de cada
               área
             </Link>
             .
