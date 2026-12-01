@@ -11,9 +11,9 @@ import {
 } from "@/components/estilos/editorial";
 
 export const metadata: Metadata = metaPagina({
-  titulo: "Guía del EXANI-II BUAP: qué viene en el examen de admisión",
+  titulo: "Guía EXANI-II del CENEVAL para la BUAP: qué viene en el examen de admisión",
   descripcion:
-    "El EXANI-II de la BUAP en corto: cuántas preguntas trae cada área, cuánto tiempo tienes, qué mide de verdad y un plan para prepararte por subáreas. Gratis.",
+    "La guía del CENEVAL para el EXANI-II de la BUAP, en corto: cuántas preguntas trae cada área, cuánto tiempo tienes, qué mide y una guía interactiva para practicar gratis.",
   ruta: "/guia",
 });
 export const revalidate = 3600;
@@ -77,7 +77,7 @@ export default async function Guia() {
   return (
     <div className="editorial">
       <HeroEditorial
-        ceja="Guía del sustentante, en corto"
+        ceja="Guía del CENEVAL para el EXANI-II, en corto"
         fondo={{ src: "/imagenes/guia-buap.webp", ancho: 1600, alto: 1067 }}
         titulo={
           <>
@@ -133,6 +133,10 @@ export default async function Guia() {
             dejar ninguna en blanco. La estructura exacta, el número de
             preguntas y el tiempo vienen en la guía oficial del sustentante, que
             publica el CENEVAL.{" "}
+            <Link href="/guia-interactiva-exani-ii">
+              Practícala en la guía interactiva del EXANI-II
+            </Link>{" "}
+            o
             <Link href="/areas">
               Ve el temario, la bibliografía y una pregunta resuelta de cada
               área
@@ -191,8 +195,8 @@ export default async function Guia() {
             <Link className="ed-boton" href="/mini">
               Probar el mini diagnóstico
             </Link>
-            <Link className="ed-boton sec" href="/carreras/medicina">
-              Ver preguntas resueltas
+            <Link className="ed-boton sec" href="/guia-interactiva-exani-ii">
+              Abrir la guía interactiva
             </Link>
           </div>
           <p className="ed-letra-chica">

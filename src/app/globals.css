@@ -6595,3 +6595,46 @@ main:has(> .joa, > .editorial, > .producto) + .pie {
     hyphens: auto;
   }
 }
+
+/* Guía interactiva */
+.enlace-boton {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  font-weight: 600;
+  color: var(--tinta);
+  text-decoration: underline;
+  cursor: pointer;
+}
+.gi-preguntas {
+  --al-r: 16px;
+  --al-borde: color-mix(in srgb, var(--tinta) 10%, transparent);
+  display: grid;
+  gap: clamp(20px, 3vw, 32px);
+  max-width: 760px;
+  margin-inline: auto;
+}
+.gi-tabla {
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+.gi-tabla th,
+.gi-tabla td {
+  text-align: left;
+  vertical-align: top;
+  padding: 14px 12px;
+  border-bottom: 1px solid color-mix(in srgb, var(--tinta) 12%, transparent);
+}
+.gi-tabla th {
+  font-weight: 700;
+}
+.gi-tabla-envoltura {
+  overflow-x: auto;
+}
+.ed-borde-arriba {
+  border-top: 1px solid color-mix(in srgb, var(--tinta) 10%, transparent);
+}
