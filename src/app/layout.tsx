@@ -18,7 +18,7 @@ export function generateMetadata(): Metadata {
     metadataBase: new URL(urlSitio()),
     title: { default: "Estudiar es Clave · Simulador EXANI-II para la BUAP", template: "%s · Estudiar es Clave" },
     description:
-      "Simulador del examen de admisión de la BUAP (EXANI-II): diagnóstico por temas, dosis diaria de preguntas con la explicación de cada opción y tus 3 prioridades. Empieza gratis.",
+      "Simulador del examen de admisión de la BUAP (EXANI-II del CENEVAL) y guía interactiva: diagnóstico por temas, dosis diaria de preguntas con la explicación de cada opción y tus 3 prioridades. Empieza gratis.",
     applicationName: "Estudiar es Clave",
     manifest: "/manifest.webmanifest",
     openGraph: { type: "website", locale: "es_MX", siteName: "Estudiar es Clave" },

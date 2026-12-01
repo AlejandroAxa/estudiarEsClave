@@ -28,7 +28,7 @@ export const metadata: Metadata = metaPagina({
   titulo: "Simulador EXANI-II BUAP para el examen de admisión · Estudiar es Clave",
   tituloAbsoluto: true,
   descripcion:
-    "Simulador del examen de admisión de la BUAP (EXANI-II) por área y carrera: diagnóstico gratis por temas, preguntas diarias con la explicación de cada opción y tus 3 prioridades de estudio.",
+    "Simulador y guía interactiva del EXANI-II del CENEVAL para el examen de admisión de la BUAP: diagnóstico gratis por temas, preguntas diarias con el porqué de cada opción y tus 3 prioridades.",
   ruta: "/",
 });
 

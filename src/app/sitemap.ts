@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
 // Lo que más se busca (carreras, áreas, guía) va con más prioridad que lo legal.
 const PRIORIDAD: [RegExp, number][] = [
   [/^$/, 1],
-  [/^\/(guia|carreras|areas|mini)$/, 0.9],
+  [/^\/(guia|guia-interactiva-exani-ii|carreras|areas|mini)$/, 0.9],
   [/^\/carreras\//, 0.8],
   [/^\/areas\//, 0.7],
   [/^\/(planes|preguntas-frecuentes)$/, 0.6],
@@ -23,6 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const rutas = [
     "",
     "/guia",
+    "/guia-interactiva-exani-ii",
     "/mini",
     "/carreras",
     ...AREAS_GENERALES.map((a) => `/carreras/${a.slug}`),
