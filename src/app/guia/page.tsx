@@ -136,7 +136,7 @@ export default async function Guia() {
             <Link href="/guia-interactiva-exani-ii">
               Practícala en la guía interactiva del EXANI-II
             </Link>{" "}
-            o
+            o{" "}
             <Link href="/areas">
               Ve el temario, la bibliografía y una pregunta resuelta de cada
               área
