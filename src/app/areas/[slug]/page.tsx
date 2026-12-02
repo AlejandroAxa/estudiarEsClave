@@ -7,6 +7,9 @@ import { BIBLIOGRAFIA } from "@/lib/bibliografia-exani";
 import { areaGeneralPorSlug } from "@/lib/areas-generales";
 import { IconoArea, TrazoArea } from "@/components/area-exani";
 import { IlustracionArea, acentoDe } from "@/components/ilustracion-area";
+import { VideoCorto } from "@/components/video-corto";
+import { BotonYouTube } from "@/components/boton-youtube";
+import { videosDeArea } from "@/lib/videos";
 
 export const dynamicParams = false;
 
@@ -33,6 +36,7 @@ export default async function PaginaArea({ params }: { params: Promise<{ slug: s
   const max = Math.max(...a.subareas.map((s) => s.reactivos));
   const relacionadas = a.relacionadas.map(areaPorSlug).filter((x) => x !== undefined);
   const letras = ["A", "B", "C"];
+  const videos = videosDeArea(a.slug);
 
   const dos = (n: number) => String(n).padStart(2, "0");
   const cuenta = a.tipo === "diagnostica" ? "No cuenta" : "Sí cuenta";
@@ -101,6 +105,7 @@ export default async function PaginaArea({ params }: { params: Promise<{ slug: s
         <a href="#reparto">Reparto</a>
         <a href="#temario">Temario</a>
         <a href="#pregunta">Pregunta resuelta</a>
+        {videos.length > 0 && <a href="#videos">En video</a>}
         <a href="#estudiar">Cómo estudiarla</a>
         <a href="#bibliografia">Bibliografía</a>
       </nav>
@@ -235,6 +240,31 @@ export default async function PaginaArea({ params }: { params: Promise<{ slug: s
           </article>
         </div>
       </section>
+
+      {/* 5b. Explicado en video (Shorts del canal) */}
+      {videos.length > 0 && (
+        <section className="al-seccion noche al-videos" id="videos">
+          <div className="wrap">
+            <header className="al-cabeza">
+              <p className="al-ceja">
+                <i aria-hidden /> En video
+              </p>
+              <h2>Trucos de {a.nombre} en menos de un minuto</h2>
+              <p className="small">
+                {videos.length === 1 ? "Un video corto" : `${videos.length} videos cortos`} de nuestro canal de YouTube, con trucos para resolver estas preguntas rápido.
+              </p>
+            </header>
+            <div className="videos-rejilla">
+              {videos.map((v) => (
+                <VideoCorto key={v.id} video={v} />
+              ))}
+            </div>
+            <p style={{ marginTop: 20, marginBottom: 0 }}>
+              <BotonYouTube variante="boton" texto="Ver más videos en YouTube" />
+            </p>
+          </div>
+        </section>
+      )}
 
       {/* 6. Cómo estudiarla, en pasos */}
       <section className="al-seccion al-alterna" id="estudiar">

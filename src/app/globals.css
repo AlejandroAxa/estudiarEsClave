@@ -6638,3 +6638,75 @@ main:has(> .joa, > .editorial, > .producto) + .pie {
 .ed-borde-arriba {
   border-top: 1px solid color-mix(in srgb, var(--tinta) 10%, transparent);
 }
+
+/* Videos cortos del canal en las páginas de área */
+.videos-rejilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 16px;
+  max-width: 980px;
+}
+.video-corto {
+  margin: 0;
+}
+.video-corto-marco {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #000;
+}
+.video-corto-marco iframe,
+.video-corto-marco button {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  background: #000;
+  cursor: pointer;
+}
+.video-corto-marco img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+  opacity: 0.9;
+}
+.video-corto-marco button:hover img,
+.video-corto-marco button:focus-visible img {
+  transform: scale(1.04);
+  opacity: 1;
+}
+.video-corto-marco button:focus-visible {
+  outline: 3px solid var(--acento, #fff);
+  outline-offset: -3px;
+}
+.video-corto-play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 0, 0, 0.92);
+  color: #fff;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+.video-corto figcaption {
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+@media (max-width: 520px) {
+  .videos-rejilla {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+}
