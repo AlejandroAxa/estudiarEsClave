@@ -113,7 +113,7 @@ export const AREAS: AreaExani[] = [
     },
     consejo: [
       "Lee el texto completo antes de ver las preguntas: muchos errores vienen de leer a medias.",
-      "Ve y vuelve del texto a la pregunta las veces que haga falta. Eso hacen los lectores expertos.",
+      "Ve y vuelve del texto a la pregunta las veces que haga falta, como hacen los lectores expertos.",
       "No hay respuestas parcialmente correctas: la buena cubre todo lo que se pide.",
     ],
     relacionadas: ["redaccion-indirecta", "literatura", "ingles"],

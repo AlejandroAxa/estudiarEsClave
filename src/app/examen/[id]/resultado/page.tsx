@@ -111,7 +111,7 @@ export default async function Resultado({ params }: { params: Promise<{ id: stri
           </h2>
           {prioridades.length ? (
             <>
-              <p className="small">Lo que más vale en el examen y más fallaste va primero. Con 3 preguntas por área es una primera pista, no un veredicto.</p>
+              <p className="small">Lo que más vale en el examen y más fallaste va primero. Con 3 preguntas por área es solo una primera pista.</p>
               <ol className="opciones">
                 {prioridades.map((p) => (
                   <li key={p.areaId}>

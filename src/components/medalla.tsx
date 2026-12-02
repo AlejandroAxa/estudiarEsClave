@@ -40,7 +40,7 @@ export function Medalla({ numero, tamano = 40, titulo }: { numero: number; taman
       <circle cx="24" cy="38" r="19" fill={canto} opacity={vacia ? 0.25 : 1} />
       <circle cx="24" cy="38" r="14.5" fill={vacia ? "none" : cara} stroke={vacia ? "currentColor" : "rgba(0,0,0,.18)"} strokeWidth="1.5" strokeDasharray={vacia ? "3 3" : undefined} />
       {!vacia && (
-        <text x="24" y="43.5" textAnchor="middle" fontSize="15" fontWeight="900" fill="#0b1d2e" fontFamily="system-ui, sans-serif">
+        <text x="24" y="43.5" textAnchor="middle" fontSize="15" fontWeight="900" fill="#0b1d2e" style={{ fontFamily: "var(--sans)" }}>
           {numero}
         </text>
       )}
@@ -111,7 +111,7 @@ export function MedallaLogro({
       ) : (
         <path d="M24 22l5 5 11-11" fill="none" stroke={ganada ? "#1b7342" : "currentColor"} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" opacity={ganada ? 1 : 0.4} transform="translate(0 2)" />
       )}
-      <text x="32" y="47" textAnchor="middle" fontSize={meta >= 100 ? 12 : 14} fontWeight="900" fill={ganada ? "#0b1d2e" : "currentColor"} opacity={ganada ? 1 : 0.6} fontFamily="system-ui, sans-serif">
+      <text x="32" y="47" textAnchor="middle" fontSize={meta >= 100 ? 12 : 14} fontWeight="900" fill={ganada ? "#0b1d2e" : "currentColor"} opacity={ganada ? 1 : 0.6} style={{ fontFamily: "var(--sans)" }}>
         {meta}
       </text>
     </svg>

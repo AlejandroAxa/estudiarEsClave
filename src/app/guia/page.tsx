@@ -152,7 +152,7 @@ export default async function Guia() {
             ceja="Nuestro método"
             titulo={
               <>
-                Un plan que <span className="ed-acento">sí se sostiene.</span>
+                Un plan en <span className="ed-acento">cinco pasos.</span>
               </>
             }
           />
@@ -184,7 +184,7 @@ export default async function Guia() {
 
       <section className="ed-cierre">
         <div className="wrap">
-          <span className="ed-ojo">El momento es ahora</span>
+          <span className="ed-ojo">Siguiente paso</span>
           <h2 className="ed-h2">
             ¿Listo para saber <span className="ed-acento">dónde estás?</span>
           </h2>
