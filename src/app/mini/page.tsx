@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { metaPagina } from "@/lib/seo";
+import { jsonLd, ldMigas, metaPagina } from "@/lib/seo";
 import Link from "next/link";
 import { OPCIONES_MINI } from "@/lib/areas-generales";
 import { deResumen, resumenPlantillas } from "@/lib/consultas";
@@ -39,6 +39,7 @@ export default async function Mini({
   const elegida = porParametro ?? delPerfil ?? "";
   return (
     <div className="producto">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(ldMigas([["Mini diagnóstico gratis", "/mini"]])) }} />
       <Brillos />
       <div className="wrap band kp-dos">
         <div className="pila">
@@ -46,6 +47,9 @@ export default async function Mini({
             <i aria-hidden /> Gratis · sin cuenta
           </span>
           <h1 className="kp-h1">
+            <span className="h1-linea">
+              Simulador EXANI-II BUAP gratis<span className="sr-only">: </span>
+            </span>
             Tu mini diagnóstico, <span className="kp-grad">en 20 minutos.</span>
           </h1>
           <p className="lead">

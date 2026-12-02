@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { metaPagina } from "@/lib/seo";
+import { jsonLd, ldLista, ldMigas, metaPagina } from "@/lib/seo";
 import Link from "next/link";
 import { AREAS_GENERALES, totalCarreras } from "@/lib/areas-generales";
 import { IconoArea } from "@/components/area-exani";
@@ -28,11 +28,28 @@ export default function AreasGenerales() {
   ).sort((x, y) => x.nombre.localeCompare(y.nombre, "es"));
   return (
     <div className="editorial">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(ldMigas([["Áreas generales", "/carreras"]])) }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: jsonLd(
+            ldLista("Carreras de la BUAP por área de conocimiento", [
+              ...new Map(
+                [
+                  ...AREAS_GENERALES.map((a): [string, string] => [a.nombre, `/carreras/${a.slug}`]),
+                  ...indice.map((c): [string, string] => [c.nombre, c.href]),
+                ].map((x) => [x[1], x]),
+              ).values(),
+            ]),
+          ),
+        }}
+      />
       <HeroEditorial
-        ceja="BUAP 2027 · Áreas de conocimiento"
+        ceja="Carreras BUAP por área"
+        cejaEnTitulo
         titulo={
           <>
-            Áreas
+            Áreas{" "}
             <br /> generales
           </>
         }

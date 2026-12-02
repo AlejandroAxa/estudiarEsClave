@@ -6722,3 +6722,31 @@ main:has(> .joa, > .editorial, > .producto) + .pie {
     gap: 12px;
   }
 }
+
+/* Línea chica dentro de un H1: lleva la búsqueda (EXANI-II, BUAP) sin
+   cambiar el titular grande. */
+.h1-linea {
+  display: block;
+  font: 700 13px/1.3 var(--sans);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--acento, currentColor);
+  margin: 0 0 12px;
+  max-width: none;
+}
+.h1-linea.tras {
+  margin: 10px 0 0;
+}
+.ed-h1 .ed-ceja {
+  display: table;
+  margin-left: auto;
+  margin-right: auto;
+}
+h1 .carrera-ceja {
+  display: block;
+}
+.joa-nota a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}

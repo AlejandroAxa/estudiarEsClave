@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { AREAS, TIPOS, areaPorSlug } from "@/lib/areas-exani";
 import { BIBLIOGRAFIA } from "@/lib/bibliografia-exani";
 import { areaGeneralPorSlug } from "@/lib/areas-generales";
+import { carreraHomonima, hrefCarrera } from "@/lib/carreras";
 import { IconoArea, TrazoArea } from "@/components/area-exani";
 import { IlustracionArea, acentoDe } from "@/components/ilustracion-area";
 import { VideoCorto } from "@/components/video-corto";
@@ -37,6 +38,7 @@ export default async function PaginaArea({ params }: { params: Promise<{ slug: s
   const relacionadas = a.relacionadas.map(areaPorSlug).filter((x) => x !== undefined);
   const letras = ["A", "B", "C"];
   const videos = videosDeArea(a.slug);
+  const carrera = carreraHomonima(a.nombre);
 
   const dos = (n: number) => String(n).padStart(2, "0");
   const cuenta = a.tipo === "diagnostica" ? "No cuenta" : "Sí cuenta";
@@ -60,7 +62,10 @@ export default async function PaginaArea({ params }: { params: Promise<{ slug: s
               <span className="area-icono">
                 <IconoArea nombre={a.icono} size={34} color="var(--acento)" />
               </span>
-              <h1>{a.nombre}</h1>
+              <h1>
+                {a.nombre}
+                <span className="h1-linea tras"> en el EXANI-II</span>
+              </h1>
             </div>
             <p className="disp area-lema">{a.lema}</p>
             <p className="lead al-def">{a.definicion}</p>
@@ -285,7 +290,7 @@ export default async function PaginaArea({ params }: { params: Promise<{ slug: s
               </li>
             ))}
           </ol>
-          {(a.carreras || areaGeneralPorSlug(a.slug)) && (
+          {(a.carreras || areaGeneralPorSlug(a.slug) || carrera) && (
             <div className="al-tarjeta al-carreras">
               {a.carreras && (
                 <p style={{ margin: 0 }}>
@@ -295,6 +300,11 @@ export default async function PaginaArea({ params }: { params: Promise<{ slug: s
               {areaGeneralPorSlug(a.slug) && (
                 <Link className="btn sec chico" href={`/carreras/${a.slug}`}>
                   Ver las carreras y su diagnóstico
+                </Link>
+              )}
+              {carrera && (
+                <Link className="btn sec chico" href={hrefCarrera(carrera.area.slug, carrera.nombre)}>
+                  Examen de admisión a {carrera.nombre} en la BUAP
                 </Link>
               )}
             </div>

@@ -5,7 +5,7 @@ import { planDeRuta } from "@/lib/planes-area";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, Check } from "lucide-react";
-import { COMUNES_BUAP, areaPorSlug } from "@/lib/areas-exani";
+import { AREAS, COMUNES_BUAP, areaPorSlug } from "@/lib/areas-exani";
 import { totalCarreras } from "@/lib/areas-generales";
 import { ENFOQUE_GRUPO, carreraPorSlug, hrefCarrera, todasLasCarreras } from "@/lib/carreras";
 import { muestrasPublicas } from "@/lib/consultas";
@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const c = carreraPorSlug(slug, carrera);
   if (!c) return {};
   return metaPagina({
-    titulo: `Examen de admisión ${c.nombre} BUAP: EXANI-II y cómo prepararte`,
+    titulo: `Examen de admisión ${c.nombre} BUAP: EXANI-II`,
     descripcion: `Qué presentas en el EXANI-II si vas por ${c.nombre} en la BUAP (${c.area.nombre}): las 190 preguntas por área, qué reforzar y un mini diagnóstico gratis sin registro.`,
     ruta: `/carreras/${slug}/${carrera}`,
     imagenPropia: true,
@@ -45,6 +45,8 @@ export default async function PaginaCarrera({ params }: Params) {
   const muestras = await muestrasPublicas(a.rutaId, 2).catch(() => []);
   const companeras = grupo.carreras.filter((x) => x !== c.nombre);
   const miniHref = `/mini?area=${a.slug}`;
+  // Módulo del EXANI-II que se llama igual que la carrera (Historia, Derecho, Física…).
+  const homonimo = AREAS.find((x) => x.nombre === c.nombre);
 
   const bloques = [
     ...COMUNES_BUAP.map(([s, nombre, r]) => ({ slug: s, nombre, r, tipo: s === "ingles" ? "No cuenta" : "Todos" })),
@@ -92,8 +94,10 @@ export default async function PaginaCarrera({ params }: Params) {
                 <IconoArea nombre={a.icono} size={14} color="var(--acento)" /> {a.nombre}
               </span>
             </div>
-            <p className="carrera-ceja">EXANI-II para</p>
-            <h1 className="carrera-h1">{c.nombre}</h1>
+            <h1 className="carrera-h1">
+              <span className="carrera-ceja">Examen de admisión BUAP para </span>
+              {c.nombre}
+            </h1>
             <p className="lead" style={{ maxWidth: "58ch" }}>
               {enfoque?.perfil ?? a.texto} Aquí ves qué te van a preguntar, qué conviene reforzar y cómo saber hoy dónde estás.
             </p>
@@ -278,6 +282,14 @@ export default async function PaginaCarrera({ params }: Params) {
                 </details>
               ))}
             </div>
+            {homonimo && (
+              <p className="small">
+                ¿Buscas el temario del módulo? <Link href={`/areas/${homonimo.slug}`}>{homonimo.nombre} en el EXANI-II</Link>: subáreas, bibliografía y una pregunta resuelta.
+              </p>
+            )}
+            <p className="small">
+              Practica con la <Link href="/guia-interactiva-exani-ii">guía interactiva del EXANI-II</Link> o revisa las <Link href="/preguntas-frecuentes">preguntas frecuentes</Link>.
+            </p>
           </div>
           <nav className="pila" aria-label={`Carreras de ${grupo.nombre}`}>
             <span className="app-ojo">{grupo.nombre}</span>

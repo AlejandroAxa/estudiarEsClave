@@ -12,9 +12,12 @@ export function HeroEditorial({
   sub,
   cifras = [],
   fondo,
+  cejaEnTitulo = false,
   children,
 }: {
   ceja: string;
+  /** La ceja forma parte del H1 (se ve igual): úsalo cuando el titular no dice qué busca la gente. */
+  cejaEnTitulo?: boolean;
   titulo: React.ReactNode;
   sub?: React.ReactNode;
   cifras?: [string, string][];
@@ -36,8 +39,20 @@ export function HeroEditorial({
         />
       )}
       <div className="wrap">
-        <span className="ed-ceja">{ceja}</span>
-        <h1 className="ed-h1">{titulo}</h1>
+        {cejaEnTitulo ? (
+          <h1 className="ed-h1">
+            <span className="ed-ceja">
+              {ceja}
+              <span className="sr-only">: </span>
+            </span>
+            {titulo}
+          </h1>
+        ) : (
+          <>
+            <span className="ed-ceja">{ceja}</span>
+            <h1 className="ed-h1">{titulo}</h1>
+          </>
+        )}
         {sub && <p className="ed-sub">{sub}</p>}
         {children}
         {cifras.length > 0 && (

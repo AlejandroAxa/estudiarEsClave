@@ -17,15 +17,40 @@ export const NOMBRE_SITIO = "Estudiar es Clave";
  * secciones con su propio `opengraph-image.tsx` (`imagenPropia`): si aquí se
  * nombrara una imagen, Next usaría esta y no la del archivo.
  */
-export function metaPagina({ titulo, descripcion, ruta, tituloAbsoluto = false, imagenPropia = false }: { titulo: string; descripcion: string; ruta: string; tituloAbsoluto?: boolean; imagenPropia?: boolean }): Metadata {
+/** Google corta los títulos cerca de los 60 caracteres. */
+const LARGO_TITULO = 65;
+const SUFIJO = ` · ${NOMBRE_SITIO}`;
+
+/**
+ * Con `indexar: false` la página sale de Google (noindex) pero sus ligas se
+ * siguen. Si el título con « · Estudiar es Clave» no cabe, va sin el sufijo
+ * para que lo que se corte sea la marca y no la búsqueda.
+ */
+export function metaPagina({
+  titulo,
+  descripcion,
+  ruta,
+  tituloAbsoluto = false,
+  imagenPropia = false,
+  indexar = true,
+}: {
+  titulo: string;
+  descripcion: string;
+  ruta: string;
+  tituloAbsoluto?: boolean;
+  imagenPropia?: boolean;
+  indexar?: boolean;
+}): Metadata {
+  tituloAbsoluto ||= titulo.length + SUFIJO.length > LARGO_TITULO;
   const imagen = imagenPropia ? {} : { images: ["/opengraph-image"] };
-  const tituloSocial = tituloAbsoluto ? titulo : `${titulo} · ${NOMBRE_SITIO}`;
+  const tituloSocial = tituloAbsoluto ? titulo : `${titulo}${SUFIJO}`;
   return {
     title: tituloAbsoluto ? { absolute: titulo } : titulo,
     description: descripcion,
     alternates: { canonical: ruta },
     openGraph: { type: "website", locale: "es_MX", siteName: NOMBRE_SITIO, url: ruta, title: tituloSocial, description: descripcion, ...imagen },
     twitter: { card: "summary_large_image", title: tituloSocial, description: descripcion, ...imagen },
+    ...(indexar ? {} : { robots: { index: false, follow: true } }),
   };
 }
 
@@ -81,5 +106,44 @@ export function ldMigas(pasos: [string, string][]) {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [["Inicio", ""] as [string, string], ...pasos].map(([name, ruta], i) => ({ "@type": "ListItem", position: i + 1, name, item: `${base}${ruta}` })),
+  };
+}
+
+/** Lista de páginas (índices de áreas y carreras): [nombre, ruta]. */
+export function ldLista(nombre: string, elementos: [string, string][]) {
+  const base = urlSitio();
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: nombre,
+    numberOfItems: elementos.length,
+    itemListElement: elementos.map(([name, ruta], i) => ({ "@type": "ListItem", position: i + 1, name, url: `${base}${ruta}` })),
+  };
+}
+
+/** Planes con su precio en pesos, IVA incluido: [nombre, descripción, precio, ancla]. */
+export function ldPlanes(planes: { nombre: string; descripcion: string; precio: number; ancla: string }[]) {
+  const base = urlSitio();
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Planes del simulador EXANI-II para la BUAP",
+    itemListElement: planes.map((p, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      item: {
+        "@type": "Product",
+        name: p.nombre,
+        description: p.descripcion,
+        brand: { "@type": "Brand", name: NOMBRE_SITIO },
+        offers: {
+          "@type": "Offer",
+          price: p.precio.toFixed(2),
+          priceCurrency: "MXN",
+          availability: "https://schema.org/InStock",
+          url: `${base}/planes#${p.ancla}`,
+        },
+      },
+    })),
   };
 }

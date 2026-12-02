@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { metaPagina } from "@/lib/seo";
+import { jsonLd, ldLista, ldMigas, metaPagina } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -54,6 +54,11 @@ const nombre = (slug: string) => areaPorSlug(slug)?.nombre ?? slug;
 export default function Areas() {
   return (
     <div className="producto">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(ldMigas([["Áreas del EXANI-II", "/areas"]])) }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLd(ldLista("Áreas y módulos del EXANI-II con su temario", AREAS.map((a): [string, string] => [a.nombre, `/areas/${a.slug}`]))) }}
+      />
       <Brillos />
       <section className="band band-con-fondo">
         <Image

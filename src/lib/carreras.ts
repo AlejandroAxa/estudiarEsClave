@@ -28,6 +28,9 @@ export function todasLasCarreras(): Carrera[] {
   );
 }
 
+/** La licenciatura que se llama igual que un módulo del EXANI-II (Historia, Derecho, Física…), si existe. */
+export const carreraHomonima = (nombre: string) => todasLasCarreras().find((c) => c.nombre === nombre);
+
 export const carreraPorSlug = (areaSlug: string, slug: string) => todasLasCarreras().find((c) => c.area.slug === areaSlug && c.slug === slug);
 
 /**

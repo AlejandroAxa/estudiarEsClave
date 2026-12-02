@@ -100,15 +100,15 @@ export default async function Portada() {
         </div>
         <div className="joa-hero-centro">
           <h1>
-            Simulador
+            Simulador{" "}
             <br />
-            del EXANI-II
+            del EXANI-II{" "}
             <br />
-            para la BUAP
+            para la BUAP{" "}
             <br />
-            que te dice
+            que te dice{" "}
             <br />
-            <em>qué estudiar</em>
+            <em>qué estudiar</em>{" "}
             <br />
             primero.
           </h1>
@@ -210,7 +210,10 @@ export default async function Portada() {
           </p>
           <span className="joa-nota">
             Guía del sustentante del CENEVAL y su página para la BUAP. Medicina
-            va aparte, en dos etapas.
+            va aparte, en dos etapas. Lee la{" "}
+            <Link href="/guia">guía del examen en corto</Link>, practica con la{" "}
+            <Link href="/guia-interactiva-exani-ii">guía interactiva</Link> o
+            revisa el <Link href="/areas">temario por área</Link>.
           </span>
         </div>
       </section>
