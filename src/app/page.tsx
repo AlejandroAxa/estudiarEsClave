@@ -58,7 +58,7 @@ const BENEFICIOS: [string, string, string][] = [
   [
     "El porqué de",
     "cada opción.",
-    "No solo la correcta. Cada respuesta incorrecta explica por qué parecía buena y en qué se equivoca.",
+    "Cada respuesta incorrecta explica por qué parecía buena y en qué se equivoca, y la correcta, por qué sí lo es.",
   ],
   [
     "Lo que fallas",
