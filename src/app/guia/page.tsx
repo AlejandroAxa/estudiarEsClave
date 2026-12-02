@@ -143,6 +143,10 @@ export default async function Guia() {
               ve el temario, la bibliografía y una pregunta resuelta de cada
               área
             </Link>
+            . Si vas en la prepa,{" "}
+            <Link href="/examen-buap-2027-preparatoria">
+              así te preparas para el examen BUAP 2027
+            </Link>
             .
           </p>
         </div>
