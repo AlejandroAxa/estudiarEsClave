@@ -13,7 +13,7 @@ export const dynamic = "force-dynamic";
 // Lo que más se busca (carreras, áreas, guía) va con más prioridad que lo legal.
 const PRIORIDAD: [RegExp, number][] = [
   [/^$/, 1],
-  [/^\/(guia|guia-interactiva-exani-ii|carreras|areas|mini)$/, 0.9],
+  [/^\/(guia|guia-interactiva-exani-ii|examen-buap-2027-preparatoria|carreras|areas|mini)$/, 0.9],
   [/^\/carreras\//, 0.8],
   [/^\/areas\//, 0.7],
   [/^\/(planes|preguntas-frecuentes)$/, 0.6],
@@ -30,6 +30,7 @@ const FUENTES: [RegExp, string[]][] = [
   [/^$/, ["app/page.tsx", "textos/preguntas.tsx", "textos/es-MX.ts", "lib/areas-generales.ts"]],
   [/^\/guia$/, ["app/guia/page.tsx"]],
   [/^\/guia-interactiva-exani-ii$/, ["app/guia-interactiva-exani-ii/page.tsx"]],
+  [/^\/examen-buap-2027-preparatoria$/, ["app/examen-buap-2027-preparatoria/page.tsx", "lib/areas-exani.ts"]],
   [/^\/mini$/, ["app/mini/page.tsx"]],
   [/^\/carreras$/, ["app/carreras/page.tsx", "lib/areas-generales.ts"]],
   [/^\/carreras\/medicina$/, ["app/carreras/medicina/page.tsx"]],
@@ -63,6 +64,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "",
     "/guia",
     "/guia-interactiva-exani-ii",
+    "/examen-buap-2027-preparatoria",
     "/mini",
     "/carreras",
     ...AREAS_GENERALES.map((a) => `/carreras/${a.slug}`),

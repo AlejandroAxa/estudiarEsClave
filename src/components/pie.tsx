@@ -23,6 +23,7 @@ export function Pie() {
         <nav aria-label="Pie" style={{ display: "grid", gap: 6 }}>
           <Link href="/guia">Guía del examen</Link>
           <Link href="/guia-interactiva-exani-ii">Guía interactiva EXANI-II</Link>
+          <Link href="/examen-buap-2027-preparatoria">Examen BUAP 2027 desde la prepa</Link>
           <Link href="/carreras">Carreras por área</Link>
           <Link href="/carreras#todas">Todas las carreras (A–Z)</Link>
           <Link href="/areas">Áreas del examen (temarios)</Link>
