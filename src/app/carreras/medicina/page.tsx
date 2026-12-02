@@ -23,7 +23,10 @@ export default async function Medicina() {
         <Link href="/carreras">Áreas generales</Link> <span aria-hidden>/</span>{" "}
         <Link href="/carreras/ciencias-naturales-y-de-salud">Ciencias Naturales y de Salud</Link> <span aria-hidden>/</span> <span>Medicina</span>
       </nav>
-      <h1 style={{ fontSize: "clamp(32px,5vw,56px)" }}>Medicina</h1>
+      <h1 style={{ fontSize: "clamp(32px,5vw,56px)" }}>
+        <span className="h1-linea">Examen de admisión BUAP para </span>
+        Medicina
+      </h1>
       <p className="lead">
         En la BUAP, Medicina tiene su propia evaluación en dos etapas: primero{" "}
         <Link href="/areas/premedicina">Premedicina</Link> (48 reactivos) y{" "}

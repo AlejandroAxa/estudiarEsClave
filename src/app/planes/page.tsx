@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { metaPagina } from "@/lib/seo";
+import { jsonLd, ldMigas, ldPlanes, metaPagina } from "@/lib/seo";
 import type { Metadata } from "next";
 import { Check, Minus } from "lucide-react";
 import { db } from "@/db";
@@ -133,12 +133,34 @@ export default async function Planes({
 
   return (
     <div className="producto">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(ldMigas([["Planes y precios", "/planes"]])) }} />
+      {!cupon && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: jsonLd(
+              ldPlanes(
+                productos.map((p, k) => ({
+                  nombre: p.nombre,
+                  descripcion: `${p.nombre} del simulador EXANI-II para la BUAP. Un solo pago hasta el día del examen, IVA incluido.`,
+                  // El precio que ve cualquiera: con la promoción pública, sin cupón ni referido.
+                  precio: cot[k].descuento?.tipo === "promocion" ? cot[k].total : cot[k].precioLista,
+                  ancla: p.sku,
+                })),
+              ),
+            ),
+          }}
+        />
+      )}
       <Brillos />
       <div className="wrap band pila">
         <span className="kp-chip">
           <i aria-hidden /> Precios publicados
         </span>
         <h1 className="kp-h1">
+          <span className="h1-linea">
+            Planes del simulador EXANI-II BUAP<span className="sr-only">: </span>
+          </span>
           Un plan para tu área, <span className="kp-grad">un pago hasta el examen.</span>
         </h1>
         <p className="lead">

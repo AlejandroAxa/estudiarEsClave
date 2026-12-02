@@ -60,7 +60,10 @@ export default async function PaginaAreaGeneral({ params }: { params: Promise<{ 
               <span className="area-icono">
                 <IconoArea nombre={a.icono} size={40} color="var(--acento)" />
               </span>
-              <h1>{a.nombre}</h1>
+              <h1>
+                {a.nombre}
+                <span className="h1-linea tras"> en la BUAP: carreras y examen</span>
+              </h1>
             </div>
             <p className="disp area-lema">{a.lema}</p>
             <p className="lead" style={{ maxWidth: "60ch" }}>

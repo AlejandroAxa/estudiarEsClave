@@ -6,6 +6,8 @@ export const metadata: Metadata = metaPagina({
   titulo: "EXANI-I para entrar a la prepa",
   descripcion: "Estamos preparando el simulador del EXANI-I, el examen de admisión al bachillerato: preguntas originales revisadas por un docente y un diagnóstico de qué estudiar primero.",
   ruta: "/prepa",
+  // Fuera de Google mientras el simulador del EXANI-I no exista.
+  indexar: false,
 });
 
 export default function Prepa() {

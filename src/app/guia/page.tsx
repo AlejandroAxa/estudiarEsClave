@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { metaPagina } from "@/lib/seo";
+import { jsonLd, ldMigas, metaPagina } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { ciclo } from "@/lib/consultas";
@@ -11,7 +11,7 @@ import {
 } from "@/components/estilos/editorial";
 
 export const metadata: Metadata = metaPagina({
-  titulo: "Guía EXANI-II del CENEVAL para la BUAP: qué viene en el examen de admisión",
+  titulo: "Guía EXANI-II del CENEVAL para la BUAP: qué viene en el examen",
   descripcion:
     "La guía del CENEVAL para el EXANI-II de la BUAP, en corto: cuántas preguntas trae cada área, cuánto tiempo tienes, qué mide y una guía interactiva para practicar gratis.",
   ruta: "/guia",
@@ -76,12 +76,14 @@ export default async function Guia() {
   const c = await ciclo().catch(() => null);
   return (
     <div className="editorial">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(ldMigas([["Guía del examen", "/guia"]])) }} />
       <HeroEditorial
-        ceja="Guía del CENEVAL para el EXANI-II, en corto"
+        ceja="Guía EXANI-II del CENEVAL para la BUAP"
+        cejaEnTitulo
         fondo={{ src: "/imagenes/guia-buap.webp", ancho: 1600, alto: 1067 }}
         titulo={
           <>
-            Cómo es
+            Cómo es{" "}
             <br /> el examen
           </>
         }
