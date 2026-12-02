@@ -72,6 +72,18 @@
   box-sizing: border-box;
   min-width: 0;
 }
+/* Solo tres familias en todo el sitio: los controles y el código heredan la del texto
+   en lugar de usar la fuente del sistema. */
+button,
+input,
+select,
+textarea,
+code,
+pre,
+kbd,
+samp {
+  font-family: inherit;
+}
 html {
   scroll-padding-top: 76px;
   -webkit-text-size-adjust: 100%;
