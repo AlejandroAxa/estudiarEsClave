@@ -5,7 +5,8 @@ import { FormularioEntrar } from "./formulario";
 import { buzonLocalActivo } from "@/lib/correo";
 import { Brillos, Incluye } from "@/components/estilos/producto";
 
-export const metadata: Metadata = { title: "Entrar" };
+// Sin valor en Google: es el formulario para entrar. Sus ligas se siguen.
+export const metadata: Metadata = { title: "Entrar", robots: { index: false, follow: true } };
 
 export default async function Entrar({
   searchParams,

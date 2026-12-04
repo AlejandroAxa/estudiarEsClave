@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { jsonLd, ldMigas, ldPreguntas, metaPagina } from "@/lib/seo";
+import { jsonLd, ldMigas, ldPreguntas, elQueQuepa, LARGO_DESCRIPCION, metaPagina } from "@/lib/seo";
 import { FotoArena } from "@/components/foto-arena";
 import { planDeRuta } from "@/lib/planes-area";
 import Link from "next/link";
@@ -9,6 +9,7 @@ import { AREAS, COMUNES_BUAP, areaPorSlug } from "@/lib/areas-exani";
 import { totalCarreras } from "@/lib/areas-generales";
 import { ENFOQUE_GRUPO, carreraPorSlug, hrefCarrera, todasLasCarreras } from "@/lib/carreras";
 import { muestrasPublicas } from "@/lib/consultas";
+import { sedesDeCarrera } from "@/lib/sedes";
 import { IconoArea } from "@/components/area-exani";
 import { DibujoMotivo } from "@/components/motivo-area";
 import { Enunciado, Explicacion, Formula } from "@/components/formula";
@@ -27,8 +28,16 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const c = carreraPorSlug(slug, carrera);
   if (!c) return {};
   return metaPagina({
-    titulo: `Examen de admisión ${c.nombre} BUAP: EXANI-II`,
-    descripcion: `Qué presentas en el EXANI-II si vas por ${c.nombre} en la BUAP (${c.area.nombre}): las 190 preguntas por área, qué reforzar y un mini diagnóstico gratis sin registro.`,
+    // Si el nombre de la carrera es largo, se quita lo que menos se busca para que no se corte.
+    titulo: elQueQuepa([`Examen de admisión ${c.nombre} BUAP: EXANI-II`, `Examen de admisión ${c.nombre} BUAP`, `${c.nombre} BUAP: examen de admisión`], 65),
+    descripcion: elQueQuepa(
+      [
+        `Examen de admisión BUAP para ${c.nombre}: qué módulos del EXANI-II presentas, qué reforzar y un mini diagnóstico gratis sin registro.`,
+        `Examen de admisión BUAP para ${c.nombre}: qué módulos del EXANI-II presentas y un mini diagnóstico gratis.`,
+        `${c.nombre} en la BUAP: qué presentas en el EXANI-II y un diagnóstico gratis.`,
+      ],
+      LARGO_DESCRIPCION,
+    ),
     ruta: `/carreras/${slug}/${carrera}`,
     imagenPropia: true,
   });
@@ -305,6 +314,18 @@ export default async function PaginaCarrera({ params }: Params) {
                 Las {totalCarreras(a)} de {a.corto}
               </Link>
             </div>
+            {sedesDeCarrera(c.nombre).length > 0 && (
+              <p className="small">
+                {c.nombre} también se ofrece en sedes regionales de la BUAP:{" "}
+                {sedesDeCarrera(c.nombre).map((x, i, todas) => (
+                  <span key={x.slug}>
+                    {i > 0 && (i === todas.length - 1 ? " y " : ", ")}
+                    <Link href={`/carreras/sedes/${x.slug}`}>{x.nombre}</Link>
+                  </span>
+                ))}
+                . Revisa en la convocatoria si abre en tu sede.
+              </p>
+            )}
           </nav>
         </div>
       </section>

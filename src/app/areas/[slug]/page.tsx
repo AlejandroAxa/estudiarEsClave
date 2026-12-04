@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { jsonLd, ldMigas, metaPagina } from "@/lib/seo";
+import { jsonLd, ldMigas, elQueQuepa, LARGO_DESCRIPCION, metaPagina } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AREAS, TIPOS, areaPorSlug } from "@/lib/areas-exani";
@@ -22,8 +22,15 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const a = areaPorSlug((await params).slug);
   if (!a) return {};
   return metaPagina({
-    titulo: `${a.nombre} EXANI-II: temario y pregunta resuelta`,
-    descripcion: `${a.nombre} trae ${a.reactivos} reactivos en el EXANI-II. ${a.lema} Temario por subárea, bibliografía de apoyo y una pregunta resuelta paso a paso, gratis.`,
+    titulo: elQueQuepa([`${a.nombre} EXANI-II: temario y pregunta resuelta`, `${a.nombre} EXANI-II: temario y examen`, `${a.nombre} EXANI-II: temario`], 65),
+    descripcion: elQueQuepa(
+      [
+        `${a.nombre} trae ${a.reactivos} reactivos en el EXANI-II. ${a.lema} Temario por subárea, bibliografía y una pregunta resuelta paso a paso.`,
+        `${a.nombre} trae ${a.reactivos} reactivos en el EXANI-II. Temario por subárea, bibliografía y una pregunta resuelta paso a paso.`,
+        `${a.nombre} en el EXANI-II: ${a.reactivos} reactivos, temario, bibliografía y una pregunta resuelta.`,
+      ],
+      LARGO_DESCRIPCION,
+    ),
     ruta: `/areas/${a.slug}`,
     imagenPropia: true,
   });

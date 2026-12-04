@@ -1,9 +1,7 @@
 import { statSync } from "node:fs";
 import { join } from "node:path";
 import type { MetadataRoute } from "next";
-import { AREAS } from "@/lib/areas-exani";
-import { AREAS_GENERALES } from "@/lib/areas-generales";
-import { todasLasCarreras } from "@/lib/carreras";
+import { rutasPublicas } from "@/lib/rutas-publicas";
 
 import { urlSitio } from "@/lib/sitio";
 
@@ -34,6 +32,8 @@ const FUENTES: [RegExp, string[]][] = [
   [/^\/mini$/, ["app/mini/page.tsx"]],
   [/^\/carreras$/, ["app/carreras/page.tsx", "lib/areas-generales.ts"]],
   [/^\/carreras\/medicina$/, ["app/carreras/medicina/page.tsx"]],
+  [/^\/carreras\/sedes$/, ["app/carreras/sedes/page.tsx", "lib/sedes.ts"]],
+  [/^\/carreras\/sedes\/[^/]+$/, ["app/carreras/sedes/[sede]/page.tsx", "lib/sedes.ts"]],
   [/^\/carreras\/[^/]+$/, ["app/carreras/[slug]/page.tsx", "lib/areas-generales.ts"]],
   [/^\/carreras\/[^/]+\/[^/]+$/, ["app/carreras/[slug]/[carrera]/page.tsx", "lib/areas-generales.ts", "lib/carreras.ts", "lib/areas-exani.ts"]],
   [/^\/areas$/, ["app/areas/page.tsx", "lib/areas-exani.ts"]],
@@ -59,24 +59,7 @@ function fechaDeCambio(ruta: string): Date | undefined {
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = urlSitio();
-  // /prepa no va: es «próximamente» y tiene noindex hasta que exista el simulador del EXANI-I.
-  const rutas = [
-    "",
-    "/guia",
-    "/guia-interactiva-exani-ii",
-    "/examen-buap-2027-preparatoria",
-    "/mini",
-    "/carreras",
-    ...AREAS_GENERALES.map((a) => `/carreras/${a.slug}`),
-    "/carreras/medicina",
-    ...todasLasCarreras().map((c) => `/carreras/${c.area.slug}/${c.slug}`),
-    "/areas",
-    ...AREAS.map((a) => `/areas/${a.slug}`),
-    "/planes",
-    "/preguntas-frecuentes",
-    "/privacidad",
-    "/terminos",
-  ];
+  const rutas = rutasPublicas();
   return rutas.map((p) => ({
     url: `${base}${p}`,
     lastModified: fechaDeCambio(p),

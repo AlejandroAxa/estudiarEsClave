@@ -25,10 +25,10 @@ import type { Metadata } from "next";
 import { jsonLd, ldOrganizacion, metaPagina } from "@/lib/seo";
 
 export const metadata: Metadata = metaPagina({
-  titulo: "Simulador EXANI-II BUAP para el examen de admisión · Estudiar es Clave",
+  titulo: "Simulador examen de admisión BUAP (EXANI-II) · Estudiar es Clave",
   tituloAbsoluto: true,
   descripcion:
-    "Simulador y guía interactiva del EXANI-II del CENEVAL para el examen de admisión de la BUAP: diagnóstico gratis por temas, preguntas diarias con el porqué de cada opción y tus 3 prioridades.",
+    "Simulador del examen de admisión BUAP (EXANI-II del CENEVAL): diagnóstico gratis por temas, preguntas diarias con el porqué de cada opción y 3 prioridades.",
   ruta: "/",
 });
 

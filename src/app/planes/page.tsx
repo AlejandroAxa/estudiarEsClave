@@ -18,7 +18,7 @@ export const metadata: Metadata = metaPagina({
   titulo: "Planes y precios del simulador EXANI-II BUAP",
   ruta: "/planes",
   descripcion:
-    "Empieza gratis. Un plan para cada área de la BUAP (Económico Administrativas, Sociales y Humanidades, Naturales y de Salud, Ingenierías y Exactas) y el Paquete Medicina. Un solo pago hasta el día del examen, IVA incluido.",
+    "Empieza gratis. Un plan para cada área de la BUAP y el Paquete Medicina, con un solo pago hasta el día del examen, IVA incluido.",
 });
 
 const filas: [string, string, string, string][] = [

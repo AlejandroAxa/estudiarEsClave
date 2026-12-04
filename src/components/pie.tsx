@@ -26,6 +26,7 @@ export function Pie() {
           <Link href="/examen-buap-2027-preparatoria">Examen BUAP 2027 desde la prepa</Link>
           <Link href="/carreras">Carreras por área</Link>
           <Link href="/carreras#todas">Todas las carreras (A–Z)</Link>
+          <Link href="/carreras/sedes">Carreras por sede regional</Link>
           <Link href="/areas">Áreas del examen (temarios)</Link>
           <Link href="/carreras/medicina">Medicina BUAP</Link>
           <Link href="/prepa">Prepa (EXANI-I)</Link>

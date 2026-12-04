@@ -8,6 +8,7 @@
 import type { Metadata } from "next";
 import { isValidElement, type ReactNode } from "react";
 import { FACEBOOK_URL, TIKTOK_URL, YOUTUBE_URL } from "./redes";
+import { rutaMarkdown } from "./rutas-publicas";
 import { urlSitio } from "./sitio";
 
 export const NOMBRE_SITIO = "Estudiar es Clave";
@@ -47,11 +48,20 @@ export function metaPagina({
   return {
     title: tituloAbsoluto ? { absolute: titulo } : titulo,
     description: descripcion,
-    alternates: { canonical: ruta },
+    // La misma página en Markdown (`/ruta.md`), solo para las que se indexan.
+    alternates: { canonical: ruta, ...(indexar ? { types: { "text/markdown": rutaMarkdown(ruta) } } : {}) },
     openGraph: { type: "website", locale: "es_MX", siteName: NOMBRE_SITIO, url: ruta, title: tituloSocial, description: descripcion, ...imagen },
     twitter: { card: "summary_large_image", title: tituloSocial, description: descripcion, ...imagen },
     ...(indexar ? {} : { robots: { index: false, follow: true } }),
   };
+}
+
+/** Google corta las descripciones cerca de los 155 caracteres. */
+export const LARGO_DESCRIPCION = 158;
+
+/** La primera opción que cabe en `max` caracteres (o la más corta si ninguna cabe). */
+export function elQueQuepa(opciones: string[], max: number): string {
+  return opciones.find((o) => o.length <= max) ?? [...opciones].sort((a, b) => a.length - b.length)[0];
 }
 
 /** Texto plano de un nodo de React (para las respuestas con ligas). */

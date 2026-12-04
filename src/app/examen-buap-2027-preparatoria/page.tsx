@@ -16,7 +16,7 @@ import { Encabezado, HeroEditorial } from "@/components/estilos/editorial";
 export const metadata: Metadata = metaPagina({
   titulo: "Examen BUAP 2027 si estás en la preparatoria: EXANI-II",
   descripcion:
-    "Vas en la prepa y en 2027 presentas el examen BUAP para licenciatura: los cinco módulos comunes del EXANI-II, el módulo de tu área, cómo organizar tu último año y un simulador gratis.",
+    "Vas en la prepa y en 2027 presentas el examen BUAP: los módulos del EXANI-II, el de tu área, cómo organizar tu último año y un simulador gratis.",
   ruta: "/examen-buap-2027-preparatoria",
 });
 
