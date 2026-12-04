@@ -181,7 +181,7 @@ export default async function PaginaEstado({ params }: Params) {
           <TarjetasModulo
             modulos={ESPECIFICOS.map((a) => ({
               href: `/areas/${a.slug}`,
-              icono: <IconoArea nombre={a.icono} size={24} color="currentColor" />,
+              icono: <IconoArea nombre={a.icono} size={24} color={acentoDe(a.slug)} />,
               nombre: a.nombre,
               detalle: `${a.reactivos} preguntas · ${a.subareas.length} ${a.subareas.length === 1 ? "subárea" : "subáreas"}`,
               acento: acentoDe(a.slug),

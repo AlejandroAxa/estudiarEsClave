@@ -7614,128 +7614,69 @@ ol.lista {
   outline-offset: 3px;
 }
 
-/* Tarjetas de área y de módulo, estilo sereno: hoja blanca muy redondeada,
-   borde fino, icono en un cuadro suave del color del área, título en serif
-   y botón oscuro en píldora. Sin franjas ni sombras pesadas. */
+/* Tarjetas llamativas dentro del sistema editorial: hoja de 6px, franja del
+   color del área, icono en caja oscura y botón lleno como .ed-boton */
 .ed-rutas a,
 .ed-modulo-enlaces a {
-  gap: 10px;
-  padding: 28px 26px 24px;
-  border-radius: 22px;
-  background: #fff;
-  border: 1px solid rgba(15, 31, 46, 0.08);
-  box-shadow: 0 1px 2px rgba(15, 31, 46, 0.04);
-  transition: translate 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  border-radius: var(--r-hoja);
+  border-top-width: 6px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--acento) 16%, #fff) 0, #fff 130px);
+  box-shadow: var(--sheet);
 }
 .ed-modulo-enlaces a {
-  padding: 24px 22px 20px;
-  border-radius: 20px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--acento) 16%, #fff) 0, #fff 96px);
 }
 .ed-rutas a:hover,
 .ed-modulo-enlaces a:hover {
-  translate: 0 -3px;
-  border-color: rgba(15, 31, 46, 0.16);
-  box-shadow: 0 18px 40px -18px rgba(15, 31, 46, 0.22);
+  border-color: var(--acento);
+  box-shadow: 0 1px 0 var(--azul), 0 22px 36px -20px rgba(11, 29, 46, 0.6);
 }
-.ed-rutas-icono,
-.ed-modulo-enlaces .ed-rutas-icono {
-  width: 52px;
-  height: 52px;
-  border-radius: 16px;
-  margin-bottom: 10px;
-  background: color-mix(in srgb, var(--acento) 22%, #fff);
-  color: color-mix(in srgb, var(--acento) 35%, #0a171e);
-  box-shadow: none;
-}
-.ed-modulo-enlaces .ed-rutas-icono {
-  width: 46px;
-  height: 46px;
-  border-radius: 14px;
+.ed-rutas-icono {
+  width: 60px;
+  height: 60px;
+  border-radius: var(--r-hoja);
+  box-shadow: inset 0 -3px 0 var(--acento);
 }
 .ed-rutas-icono svg {
+  width: 30px;
+  height: 30px;
+}
+.ed-modulo-enlaces .ed-rutas-icono {
+  width: 50px;
+  height: 50px;
+  border-radius: var(--r-hoja);
+}
+.ed-modulo-enlaces .ed-rutas-icono svg {
   width: 26px;
   height: 26px;
 }
-.ed-modulo-enlaces .ed-rutas-icono svg {
-  width: 22px;
-  height: 22px;
-}
-.ed-rutas-ceja {
-  font: 500 13px/1 var(--sans);
-  letter-spacing: 0;
-  text-transform: none;
-  color: var(--e-gris);
-}
 .ed-rutas-titulo {
-  font: 400 28px/1.1 var(--serif);
-  letter-spacing: -0.01em;
+  font-size: 21px;
 }
-.ed-modulo-enlaces b {
-  font: 400 22px/1.15 var(--serif);
-}
-.ed-rutas-ejemplos,
+.ed-rutas-examen,
 .ed-modulo-enlaces small {
-  font-size: 14px;
-  line-height: 1.5;
+  margin-bottom: 14px;
 }
-.ed-rutas-examen {
-  gap: 10px;
-  margin: 8px 0 18px;
-  padding: 16px;
-  border: 0;
-  border-radius: 14px;
-  background: #f5f7f8;
-}
-.ed-rutas-barra {
-  height: 6px;
-  gap: 3px;
-}
-.ed-rutas-modulos {
-  color: #4a555b;
-}
-.ed-rutas-modulos i {
-  border-radius: 50%;
-}
-.ed-rutas-total {
-  font: 600 13px/1 var(--sans);
-  letter-spacing: 0;
-  text-transform: none;
-  color: var(--e-tinta);
-}
-.ed-modulo-enlaces small {
-  margin-bottom: 16px;
-}
-/* El llamado: píldora oscura con flecha, para que se note que se toca */
+/* El llamado es un botón de verdad, igual que .ed-boton */
 .ed-rutas-cta {
   margin-top: auto;
-  padding: 0 6px 0 20px;
-  min-height: 46px;
-  border-radius: 999px;
-  background: var(--e-tinta);
+  padding: 0 8px 0 18px;
+  min-height: 48px;
+  border-radius: 2px;
+  background: var(--azul);
   color: #fff;
-  font: 600 14px/1 var(--sans);
-  letter-spacing: 0;
-  text-transform: none;
+  font-size: 12px;
+  letter-spacing: 0.2em;
   transition: background 0.2s;
 }
 .ed-rutas-cta span {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: #fff;
-  color: var(--e-tinta);
-  font-size: 15px;
+  width: 32px;
+  height: 32px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
 }
 .ed-rutas a:hover .ed-rutas-cta,
 .ed-modulo-enlaces a:hover .ed-rutas-cta {
-  background: var(--azul);
-}
-.ed-rutas a:hover .ed-rutas-cta span,
-.ed-modulo-enlaces a:hover .ed-rutas-cta span {
-  color: var(--azul);
-}
-.ed-rutas a:focus-visible,
-.ed-modulo-enlaces a:focus-visible {
-  outline: 2px solid var(--azul);
-  outline-offset: 3px;
+  background: var(--azul-hover);
 }
