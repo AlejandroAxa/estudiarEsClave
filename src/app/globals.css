@@ -7613,3 +7613,104 @@ ol.lista {
   outline: 3px solid #00628f;
   outline-offset: 3px;
 }
+
+/* Tarjetas más llamativas: cabecera con el color del área, icono grande y botón lleno */
+.ed-rutas a,
+.ed-modulo-enlaces a {
+  position: relative;
+  overflow: hidden;
+  border: 0;
+  border-top: 0;
+  border-radius: 14px;
+  background:
+    radial-gradient(120% 70% at 100% 0%, color-mix(in srgb, var(--acento) 55%, transparent), transparent 60%),
+    linear-gradient(180deg, color-mix(in srgb, var(--acento) 30%, #fff) 0, #fff 150px);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--acento) 60%, rgba(15, 31, 46, 0.12)),
+    0 18px 36px -22px rgba(11, 29, 46, 0.55);
+}
+.ed-modulo-enlaces a {
+  background:
+    radial-gradient(120% 80% at 100% 0%, color-mix(in srgb, var(--acento) 55%, transparent), transparent 60%),
+    linear-gradient(180deg, color-mix(in srgb, var(--acento) 30%, #fff) 0, #fff 110px);
+}
+.ed-rutas a:hover,
+.ed-modulo-enlaces a:hover {
+  translate: 0 -6px;
+  box-shadow:
+    0 0 0 2px var(--acento),
+    0 28px 44px -22px rgba(11, 29, 46, 0.6);
+}
+.ed-rutas-icono {
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  box-shadow: 0 10px 20px -10px rgba(11, 29, 46, 0.7);
+  rotate: -4deg;
+  transition: rotate 0.25s;
+}
+.ed-rutas a:hover .ed-rutas-icono,
+.ed-modulo-enlaces a:hover .ed-rutas-icono {
+  rotate: 0deg;
+}
+.ed-rutas-icono svg {
+  width: 30px;
+  height: 30px;
+}
+.ed-modulo-enlaces .ed-rutas-icono {
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+}
+.ed-modulo-enlaces .ed-rutas-icono svg {
+  width: 26px;
+  height: 26px;
+}
+.ed-rutas-ceja {
+  color: #33424a;
+}
+.ed-rutas-titulo {
+  font-size: 21px;
+}
+.ed-rutas-barra {
+  height: 12px;
+}
+.ed-rutas-cta {
+  margin-top: auto;
+  padding: 0 6px 0 18px;
+  min-height: 48px;
+  border-radius: 999px;
+  background: var(--azul);
+  color: #fff;
+  letter-spacing: 0.08em;
+  transition: background 0.2s;
+}
+.ed-rutas-cta span {
+  background: #fff;
+  color: var(--azul);
+  width: 36px;
+  height: 36px;
+}
+.ed-rutas a:hover .ed-rutas-cta,
+.ed-modulo-enlaces a:hover .ed-rutas-cta {
+  background: var(--azul-hover, #174aa3);
+}
+.ed-rutas-examen {
+  margin-bottom: 14px;
+}
+.ed-modulo-enlaces small {
+  margin-bottom: 14px;
+}
+/* Marca de agua: el icono del área, grande y tenue, en la esquina */
+.ed-rutas a::after,
+.ed-modulo-enlaces a::after {
+  content: "";
+  position: absolute;
+  top: -30px;
+  right: -30px;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 18px solid color-mix(in srgb, var(--acento) 45%, transparent);
+  pointer-events: none;
+}
