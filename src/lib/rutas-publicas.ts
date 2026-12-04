@@ -12,6 +12,8 @@ export function rutasPublicas(): string[] {
   return [
     "",
     "/examen-admision-buap-2027",
+    "/convocatoria-buap-2027",
+    "/simulador-examen-buap",
     "/guia",
     "/guia-interactiva-exani-ii",
     "/examen-buap-2027-preparatoria",
@@ -59,6 +61,8 @@ export function mapaPublico(): SeccionMapa[] {
       paginas: [
         { nombre: "Simulador EXANI-II para la BUAP (portada)", ruta: "", nota: "qué es el simulador y cómo funciona" },
         { nombre: "Examen de admisión BUAP 2027", ruta: "/examen-admision-buap-2027", nota: "cuándo es, qué examen aplica, cuántas preguntas tiene y el temario" },
+        { nombre: "Convocatoria BUAP 2027: pasos para registrarte", ruta: "/convocatoria-buap-2027", nota: "registro, documentos, pago, validación y resultados" },
+        { nombre: "Simulador del examen BUAP", ruta: "/simulador-examen-buap", nota: "el examen de práctica oficial, requisitos del examen desde casa y dónde practicar" },
         { nombre: "Guía EXANI-II del CENEVAL para la BUAP", ruta: "/guia", nota: "cuántas preguntas trae cada área, tiempos y qué mide" },
         { nombre: "Guía interactiva EXANI-II", ruta: "/guia-interactiva-exani-ii", nota: "preguntas tipo examen con la explicación de cada opción" },
         { nombre: "Examen BUAP 2027 desde la preparatoria", ruta: "/examen-buap-2027-preparatoria", nota: "cómo prepararse desde la prepa" },

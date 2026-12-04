@@ -28,7 +28,7 @@ export default function Sedes() {
       {COMPLEJOS.map((complejo) => (
         <section key={complejo} className="pila" aria-labelledby={`complejo-${complejo}`}>
           <h2 id={`complejo-${complejo}`}>Complejo Regional {complejo}</h2>
-          <ul>
+          <ul className="lista">
             {SEDES.filter((s) => s.complejo === complejo).map((s) => (
               <li key={s.slug}>
                 <Link href={`/carreras/sedes/${s.slug}`}>{s.nombre}</Link>: {s.carreras.join(", ")}

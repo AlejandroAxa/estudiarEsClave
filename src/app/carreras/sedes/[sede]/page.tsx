@@ -63,7 +63,7 @@ export default async function PaginaSede({ params }: Params) {
       </p>
       <section className="pila" aria-labelledby="carreras-t">
         <h2 id="carreras-t">Licenciaturas en {s.nombre}</h2>
-        <ul>
+        <ul className="lista">
           {carreras.map((c) => (
             <li key={c.nombre}>
               {c.href ? <Link href={c.href}>{c.nombre}</Link> : c.nombre}

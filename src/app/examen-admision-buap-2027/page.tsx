@@ -105,7 +105,8 @@ export default async function ExamenBuap2027() {
           </tbody>
         </table>
         <p className="small">
-          Fuente: <a href={FUENTE_2026}>nota de Eje Central sobre la convocatoria BUAP 2026</a> (25 de febrero de 2026).
+          Fuente: <a href={FUENTE_2026}>nota de Eje Central sobre la convocatoria BUAP 2026</a> (25 de febrero de 2026). Qué hacer en cada etapa:{" "}
+          <Link href="/convocatoria-buap-2027">pasos de la convocatoria</Link>.
         </p>
       </section>
 
@@ -165,7 +166,7 @@ export default async function ExamenBuap2027() {
       <section className="pila" aria-labelledby="temario">
         <h2 id="temario">Temario del examen BUAP por área</h2>
         <p>Los dos módulos que presentas dependen del área de tu carrera:</p>
-        <ul>
+        <ul className="lista">
           {ESTRUCTURAS_BUAP.map((e) => (
             <li key={e.area}>
               <strong>{e.area}:</strong> <Link href={`/areas/${e.general}`}>{nombreArea(e.general)}</Link> y{" "}
@@ -195,7 +196,7 @@ export default async function ExamenBuap2027() {
       </section>
 
       <p className="small">
-        ¿Todavía vas en la prepa? Mira <Link href="/examen-buap-2027-preparatoria">cómo prepararte desde la preparatoria</Link>. Estudiar es Clave no
+        Antes del examen hay un examen de práctica oficial para revisar tu equipo: mira <Link href="/simulador-examen-buap">el simulador del examen BUAP</Link>. ¿Todavía vas en la prepa? Mira <Link href="/examen-buap-2027-preparatoria">cómo prepararte desde la preparatoria</Link>. Estudiar es Clave no
         tiene relación con el CENEVAL ni con la BUAP; la convocatoria de tu año es la que manda.
       </p>
       <div className="fila">
