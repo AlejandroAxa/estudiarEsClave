@@ -5,6 +5,10 @@ import { Enunciado, Explicacion, Formula } from "@/components/formula";
 import { muestrasPublicas } from "@/lib/consultas";
 import { COMUNES_BUAP, FUENTE_BUAP, areaPorSlug } from "@/lib/areas-exani";
 import { PreguntaInteractiva } from "@/components/pregunta-interactiva";
+import { Brain, Calculator, HeartPulse, ShieldCheck } from "lucide-react";
+import { Encabezado, HeroEditorial } from "@/components/estilos/editorial";
+import { BandaGratis, BarraReparto, MigasOscuras, PreguntasEditorial, RejillaIconos, SellosGratis, type Parte } from "@/components/estilos/piezas";
+import { acentoDe } from "@/components/ilustracion-area";
 
 export const metadata: Metadata = metaPagina({
   titulo: "Examen de admisión Medicina BUAP: EXANI-II y preguntas resueltas",
@@ -17,6 +21,27 @@ const PREMEDICINA = areaPorSlug("premedicina");
 const CLINICO = areaPorSlug("razonamiento-clinico-avanzado");
 const TOTAL_COMUNES = COMUNES_BUAP.reduce((s, [, , n]) => s + n, 0);
 const TOTAL = (PREMEDICINA?.reactivos ?? 0) + (CLINICO?.reactivos ?? 0) + TOTAL_COMUNES;
+
+/** Reparto de las preguntas de Medicina: Premedicina, Razonamiento clínico y las áreas comunes. */
+const REPARTO: Parte[] = [
+  { nombre: "Premedicina", n: PREMEDICINA?.reactivos ?? 48, color: "#F4B8D9", href: "/areas/premedicina", nota: PREMEDICINA?.subareas.map((s) => `${s.nombre} ${s.reactivos}`).join(" · ") },
+  {
+    nombre: "Razonamiento clínico avanzado",
+    n: CLINICO?.reactivos ?? 20,
+    color: "#E9D8EF",
+    href: "/areas/razonamiento-clinico-avanzado",
+    nota: CLINICO?.subareas.map((s) => `${s.nombre} ${s.reactivos}`).join(" · "),
+  },
+  ...COMUNES_BUAP.map(([slug, nombre, n]) => ({
+    nombre: nombre.replace(/ \(.*\)$/, ""),
+    n,
+    color: slug === "ingles" ? "#a9b6bc" : acentoDe(slug),
+    href: `/areas/${slug}`,
+    nota: slug === "ingles" ? "Diagnóstico: no suma a tu puntaje" : undefined,
+  })),
+];
+
+const ICONOS_CONSEJO = [HeartPulse, Calculator, ShieldCheck, Brain];
 
 const PREGUNTAS = [
   {
@@ -43,144 +68,169 @@ const PREGUNTAS = [
 
 export default async function Medicina() {
   const muestras = await muestrasPublicas("medicina", 3).catch(() => []);
+  const consejos = [...(PREMEDICINA?.consejo.slice(0, 1) ?? []), ...(CLINICO?.consejo ?? [])];
   return (
-    <div className="wrap band pila angosto">
+    <div className="editorial">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(ldPreguntas(PREGUNTAS)) }} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLd(ldMigas([["Áreas generales", "/carreras"], ["Ciencias Naturales y de Salud", "/carreras/ciencias-naturales-y-de-salud"], ["Medicina", "/carreras/medicina"]])) }}
       />
-      <nav className="migas migas-claras" aria-label="Ruta">
-        <Link href="/carreras">Áreas generales</Link> <span aria-hidden>/</span>{" "}
-        <Link href="/carreras/ciencias-naturales-y-de-salud">Ciencias Naturales y de Salud</Link> <span aria-hidden>/</span> <span>Medicina</span>
-      </nav>
-      <h1 style={{ fontSize: "clamp(32px,5vw,56px)" }}>
-        <span className="h1-linea">Examen de admisión BUAP para </span>
-        Medicina
-      </h1>
-      <p className="lead">
-        En la BUAP, Medicina tiene su propia evaluación en dos etapas: primero{" "}
-        <Link href="/areas/premedicina">Premedicina</Link> (48 reactivos) y{" "}
-        <Link href="/areas/razonamiento-clinico-avanzado">Razonamiento clínico avanzado</Link> (20); después las áreas que presentan todos,
-        incluida <Link href="/areas/habilidades-blandas">Habilidades blandas</Link>. En total son 210.
-      </p>
-      <section className="pila" aria-labelledby="estructura">
-        <h2 id="estructura">Cómo se reparten las {TOTAL} preguntas</h2>
-        <table className="tabla">
-          <thead>
-            <tr>
-              <th scope="col">Módulo</th>
-              <th scope="col">Preguntas</th>
-            </tr>
-          </thead>
-          <tbody>
-            {PREMEDICINA?.subareas.map((s) => (
-              <tr key={s.nombre}>
-                <td>
-                  <Link href="/areas/premedicina">Premedicina</Link>: {s.nombre}
-                </td>
-                <td>{s.reactivos}</td>
-              </tr>
-            ))}
-            {CLINICO?.subareas.map((s) => (
-              <tr key={s.nombre}>
-                <td>
-                  <Link href="/areas/razonamiento-clinico-avanzado">Razonamiento clínico</Link>: {s.nombre}
-                </td>
-                <td>{s.reactivos}</td>
-              </tr>
-            ))}
-            {COMUNES_BUAP.map(([slug, nombre, n]) => (
-              <tr key={slug}>
-                <td>
-                  <Link href={`/areas/${slug}`}>{nombre}</Link>
-                </td>
-                <td>{n}</td>
-              </tr>
-            ))}
-            <tr>
-              <td>
-                <strong>Total</strong>
-              </td>
-              <td>
-                <strong>{TOTAL}</strong>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-        <p className="small">
-          Fuentes: <a href={FUENTE_BUAP}>estructura del EXANI-II para la BUAP, CENEVAL</a>
-          {CLINICO?.fuente?.url && (
-            <>
-              {" "}
-              y el <a href={CLINICO.fuente.url}>{CLINICO.fuente.titulo}</a>
-            </>
-          )}
-          . Vale lo que diga la convocatoria de tu año.
-        </p>
-      </section>
+      <HeroEditorial
+        arriba={<MigasOscuras ruta={[["Áreas generales", "/carreras"], ["Ciencias Naturales y de Salud", "/carreras/ciencias-naturales-y-de-salud"], ["Medicina"]]} />}
+        ceja="Medicina · EXANI-II y EIPM"
+        fondo={{ src: "/imagenes/temarios-ccu.webp", ancho: 1174, alto: 719 }}
+        titulo={
+          <>
+            Examen de admisión BUAP <br />
+            para Medicina
+          </>
+        }
+        sub={
+          <>
+            Dos etapas y <u>{TOTAL} preguntas</u>
+          </>
+        }
+        cifras={[
+          [String(TOTAL), "Preguntas en total"],
+          [String(PREMEDICINA?.reactivos ?? 48), "De Premedicina"],
+          [String(CLINICO?.reactivos ?? 20), "De razonamiento clínico"],
+          ["0", "Puntos menos por error"],
+        ]}
+      >
+        <SellosGratis />
+      </HeroEditorial>
 
-      <section className="pila" aria-labelledby="estudiar">
-        <h2 id="estudiar">Por dónde empezar a estudiar</h2>
-        <ul className="lista">
-          {[...(PREMEDICINA?.consejo.slice(0, 1) ?? []), ...(CLINICO?.consejo ?? [])].map((c) => (
-            <li key={c}>{c}</li>
-          ))}
-        </ul>
-        <p>
-          El temario completo, con bibliografía, está en <Link href="/areas/premedicina">Premedicina</Link> y{" "}
-          <Link href="/areas/razonamiento-clinico-avanzado">Razonamiento clínico avanzado</Link>. Las fechas del proceso están en{" "}
-          <Link href="/examen-admision-buap-2027">examen de admisión BUAP 2027</Link>.
-        </p>
-      </section>
-
-      <h2>Preguntas resueltas</h2>
-      {muestras.length === 0 && (
-        <div className="gi-preguntas pila">
-          {PREMEDICINA && <PreguntaInteractiva area="Premedicina" muestra={PREMEDICINA.muestra} />}
-          {CLINICO && <PreguntaInteractiva area="Razonamiento clínico avanzado" muestra={CLINICO.muestra} />}
+      <section className="ed-papel">
+        <div className="wrap">
+          <p className="ed-intro ed-angosto" style={{ marginTop: 0, marginBottom: 48, textAlign: "center", fontSize: 19 }}>
+            En la BUAP, Medicina tiene su propia evaluación en dos etapas: primero <Link href="/areas/premedicina">Premedicina</Link> (48 reactivos) y{" "}
+            <Link href="/areas/razonamiento-clinico-avanzado">Razonamiento clínico avanzado</Link> (20); después las áreas que presentan todos, incluida{" "}
+            <Link href="/areas/habilidades-blandas">Habilidades blandas</Link>. En total son 210.
+          </p>
+          <BandaGratis
+            titulo="18 preguntas de Medicina, gratis"
+            texto="El mini diagnóstico de Medicina trae preguntas de Premedicina, Razonamiento clínico y las áreas comunes. Al terminar ves tus 3 prioridades. No pedimos correo ni tarjeta."
+            hrefMini="/mini?area=medicina"
+          />
         </div>
-      )}
-      {muestras.map((m, i) => (
-        <article key={m.id} className="hoja pila">
-          <span className="membrete">
-            Pregunta {i + 1} · {m.area}
-          </span>
-          <Enunciado texto={m.enunciado} />
-          <ol className="opciones" type="A">
-            {m.opciones.map((o) => (
-              <li key={o.opcionId} className={`opcion${o.correcta ? " correcta" : ""}`}>
-                <Formula texto={o.texto} />
-                {o.correcta && <span className="sem ok"> Correcta</span>}
-                {!o.correcta && o.argumentacion && <span className="small"> · <Formula texto={o.argumentacion} /></span>}
-              </li>
-            ))}
-          </ol>
-          {m.explicacion && (
-            <div className="porque">
-              <b>Por qué:</b> <Explicacion texto={m.explicacion} />
+      </section>
+
+      <section className="ed-oscuro" aria-labelledby="estructura">
+        <div className="wrap">
+          <Encabezado
+            ceja="Estructura"
+            titulo={
+              <span id="estructura">
+                Cómo se reparten <span className="ed-acento">las {TOTAL} preguntas</span>
+              </span>
+            }
+          />
+          <BarraReparto partes={REPARTO} etiqueta={`Reparto de las ${TOTAL} preguntas del examen de Medicina BUAP`} />
+          <p className="ed-letra-chica">
+            Fuentes: <a href={FUENTE_BUAP}>estructura del EXANI-II para la BUAP, CENEVAL</a>
+            {CLINICO?.fuente?.url && (
+              <>
+                {" "}
+                y el <a href={CLINICO.fuente.url}>{CLINICO.fuente.titulo}</a>
+              </>
+            )}
+            . Vale lo que diga la convocatoria de tu año.
+          </p>
+        </div>
+      </section>
+
+      <section className="ed-papel" aria-labelledby="estudiar">
+        <div className="wrap">
+          <Encabezado
+            ceja="Plan"
+            titulo={
+              <span id="estudiar">
+                Por dónde empezar <span className="ed-acento">a estudiar</span>
+              </span>
+            }
+          >
+            <p className="ed-intro">
+              El temario completo, con bibliografía, está en <Link href="/areas/premedicina">Premedicina</Link> y{" "}
+              <Link href="/areas/razonamiento-clinico-avanzado">Razonamiento clínico avanzado</Link>. Las fechas del proceso están en{" "}
+              <Link href="/examen-admision-buap-2027">examen de admisión BUAP 2027</Link>.
+            </p>
+          </Encabezado>
+          <RejillaIconos fichas={consejos.map((c, i) => ({ icono: ICONOS_CONSEJO[i] ?? Brain, titulo: c }))} />
+        </div>
+      </section>
+
+      <section className="ed-papel ed-borde-arriba" aria-labelledby="resueltas">
+        <div className="wrap ed-angosto">
+          <Encabezado
+            ceja="Pruébate"
+            titulo={
+              <span id="resueltas">
+                Preguntas <span className="ed-acento">resueltas</span>
+              </span>
+            }
+          >
+            <p className="ed-intro">Elige una opción y ve por qué es correcta o no. Son preguntas originales con el formato del examen.</p>
+          </Encabezado>
+          {muestras.length === 0 ? (
+            <div className="gi-preguntas pila">
+              {PREMEDICINA && <PreguntaInteractiva area="Premedicina" muestra={PREMEDICINA.muestra} />}
+              {CLINICO && <PreguntaInteractiva area="Razonamiento clínico avanzado" muestra={CLINICO.muestra} />}
+            </div>
+          ) : (
+            <div className="pila">
+              {muestras.map((m, i) => (
+                <article key={m.id} className="hoja pila">
+                  <span className="membrete">
+                    Pregunta {i + 1} · {m.area}
+                  </span>
+                  <Enunciado texto={m.enunciado} />
+                  <ol className="opciones" type="A">
+                    {m.opciones.map((o) => (
+                      <li key={o.opcionId} className={`opcion${o.correcta ? " correcta" : ""}`}>
+                        <Formula texto={o.texto} />
+                        {o.correcta && <span className="sem ok"> Correcta</span>}
+                        {!o.correcta && o.argumentacion && (
+                          <span className="small">
+                            {" "}
+                            · <Formula texto={o.argumentacion} />
+                          </span>
+                        )}
+                      </li>
+                    ))}
+                  </ol>
+                  {m.explicacion && (
+                    <div className="porque">
+                      <b>Por qué:</b> <Explicacion texto={m.explicacion} />
+                    </div>
+                  )}
+                </article>
+              ))}
             </div>
           )}
-        </article>
-      ))}
-      <section className="pila" aria-labelledby="preguntas">
-        <h2 id="preguntas">Preguntas frecuentes</h2>
-        {PREGUNTAS.map((q) => (
-          <div key={q.p}>
-            <h3>{q.p}</h3>
-            <p>{q.r}</p>
-          </div>
-        ))}
+        </div>
       </section>
 
-      <div className="fila">
-        <Link className="btn" href="/mini?area=medicina">
-          Hacer 18 preguntas sin registrarme
-        </Link>
-        <Link className="btn sec" href="/diagnostico?area=medicina">
-          Crear cuenta y hacer el diagnóstico
-        </Link>
-      </div>
+      <PreguntasEditorial preguntas={PREGUNTAS} />
+
+      <section className="ed-cierre">
+        <div className="wrap">
+          <span className="ed-ojo">Siguiente paso</span>
+          <h2 className="ed-h2">
+            Mide cómo vas <span className="ed-acento">para Medicina.</span>
+          </h2>
+          <SellosGratis />
+          <div className="fila" style={{ justifyContent: "center" }}>
+            <Link className="ed-boton" href="/mini?area=medicina">
+              Hacer 18 preguntas sin registrarme
+            </Link>
+            <Link className="ed-boton sec" href="/diagnostico?area=medicina">
+              Crear cuenta y hacer el diagnóstico
+            </Link>
+          </div>
+          <p className="ed-letra-chica">Estudiar es Clave no tiene relación con el CENEVAL ni con la BUAP. Nuestras preguntas son originales.</p>
+        </div>
+      </section>
     </div>
   );
 }

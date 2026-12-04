@@ -9,6 +9,7 @@ import {
   HeroEditorial,
   Marquesina,
 } from "@/components/estilos/editorial";
+import { SellosGratis } from "@/components/estilos/piezas";
 
 export const metadata: Metadata = metaPagina({
   titulo: "Guía EXANI-II del CENEVAL para la BUAP: qué viene en el examen",
@@ -98,7 +99,9 @@ export default async function Guia() {
           ["3", "Opciones por pregunta"],
           ["0", "Puntos menos por error"],
         ]}
-      />
+      >
+        <SellosGratis />
+      </HeroEditorial>
 
       <Marquesina etiqueta="Áreas que evalúa" items={AREAS.map(([a]) => a)} />
 

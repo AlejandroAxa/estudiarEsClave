@@ -13,8 +13,11 @@ export function HeroEditorial({
   cifras = [],
   fondo,
   cejaEnTitulo = false,
+  arriba,
   children,
 }: {
+  /** Va antes de la ceja, por ejemplo las migas de pan. */
+  arriba?: React.ReactNode;
   ceja: string;
   /** La ceja forma parte del H1 (se ve igual): úsalo cuando el titular no dice qué busca la gente. */
   cejaEnTitulo?: boolean;
@@ -39,6 +42,7 @@ export function HeroEditorial({
         />
       )}
       <div className="wrap">
+        {arriba}
         {cejaEnTitulo ? (
           <h1 className="ed-h1">
             <span className="ed-ceja">
