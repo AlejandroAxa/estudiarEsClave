@@ -8,7 +8,7 @@ import { urlSitio } from "@/lib/sitio";
 
 export const dynamic = "force-dynamic";
 
-const CLAVE = new Set(["", "/guia", "/guia-interactiva-exani-ii", "/examen-buap-2027-preparatoria", "/mini", "/preguntas-frecuentes", "/planes", "/areas", "/carreras", "/carreras/medicina"]);
+const CLAVE = new Set(["", "/examen-admision-buap-2027", "/guia", "/guia-interactiva-exani-ii", "/examen-buap-2027-preparatoria", "/mini", "/preguntas-frecuentes", "/planes", "/areas", "/carreras", "/carreras/medicina"]);
 
 export function GET() {
   const base = urlSitio();
