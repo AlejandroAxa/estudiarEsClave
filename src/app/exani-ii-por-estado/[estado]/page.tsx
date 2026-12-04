@@ -6,8 +6,12 @@ import { ESTADOS, estadoPorSlug, OTRO_EXAMEN, siglasDe } from "@/lib/estados";
 import { elQueQuepa, jsonLd, LARGO_DESCRIPCION, ldMigas, ldPreguntas, metaPagina } from "@/lib/seo";
 import { Ban, GraduationCap } from "lucide-react";
 import { Encabezado, HeroEditorial } from "@/components/estilos/editorial";
+<<<<<<< HEAD
 import { fotoDe } from "@/lib/fotos-estados";
 import { BandaGratis, BarraReparto, FotoConCredito, MigasOscuras, PreguntasEditorial, RejillaIconos, SellosGratis, TarjetasModulo, type Parte } from "@/components/estilos/piezas";
+=======
+import { BandaGratis, BarraReparto, MigasOscuras, PreguntasEditorial, RejillaIconos, SellosGratis, TarjetasModulo, type Parte } from "@/components/estilos/piezas";
+>>>>>>> f807aa8e8d803b8f54831ffa38d0b8916829daf8
 import { IconoArea } from "@/components/area-exani";
 import { acentoDe } from "@/components/ilustracion-area";
 
@@ -80,7 +84,11 @@ export default async function PaginaEstado({ params }: Params) {
       <HeroEditorial
         arriba={<MigasOscuras ruta={[["EXANI-II por estado", "/exani-ii-por-estado"], [e.nombre]]} />}
         ceja={`Admisión a licenciatura · ${siglasDe(e)}`}
+<<<<<<< HEAD
         fondo={foto ?? { src: "/imagenes/guia-buap.webp", ancho: 1600, alto: 1067 }}
+=======
+        fondo={{ src: "/imagenes/guia-buap.webp", ancho: 1600, alto: 1067 }}
+>>>>>>> f807aa8e8d803b8f54831ffa38d0b8916829daf8
         titulo={<>EXANI-II en {e.nombre}</>}
         sub={
           <>
@@ -112,7 +120,10 @@ export default async function PaginaEstado({ params }: Params) {
               entrar a licenciatura. Aquí ves qué evalúa el examen y cómo practicarlo.
             </p>
           </Encabezado>
+<<<<<<< HEAD
           {foto && <FotoConCredito foto={foto} />}
+=======
+>>>>>>> f807aa8e8d803b8f54831ffa38d0b8916829daf8
           <RejillaIconos
             fichas={[
               ...e.universidades.map((x) => ({
