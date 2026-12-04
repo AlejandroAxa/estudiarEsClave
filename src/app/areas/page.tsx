@@ -18,7 +18,7 @@ import { IlustracionArea } from "@/components/ilustracion-area";
 export const metadata: Metadata = metaPagina({
   titulo: "Temario del EXANI-II BUAP: áreas, módulos y bibliografía",
   descripcion:
-    "Las 4 áreas de conocimiento del EXANI-II de la BUAP con sus módulos, las áreas que presentan todos, la EIPM de Medicina y los 18 módulos de la guía del CENEVAL, con temario, bibliografía y una pregunta resuelta de cada uno.",
+    "Temario del EXANI-II de la BUAP: las 4 áreas de conocimiento, los módulos que presentan todos y la EIPM de Medicina, con bibliografía y preguntas resueltas.",
   ruta: "/areas",
 });
 

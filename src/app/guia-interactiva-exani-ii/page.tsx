@@ -13,9 +13,9 @@ import { PreguntaInteractiva } from "@/components/pregunta-interactiva";
  * diagnóstico. No se presenta como material oficial.
  */
 export const metadata: Metadata = metaPagina({
-  titulo: "Guía interactiva EXANI-II 2027 (CENEVAL) para la BUAP: practica gratis",
+  titulo: "Guía interactiva EXANI-II 2027 para la BUAP: practica gratis",
   descripcion:
-    "Guía interactiva del EXANI-II del CENEVAL para la BUAP: contesta preguntas tipo examen aquí mismo y ve por qué cada opción es correcta o no. Diagnóstico gratis en 20 minutos.",
+    "Guía interactiva del EXANI-II para la BUAP: contesta preguntas tipo examen y ve por qué cada opción es correcta o no. Diagnóstico gratis en 20 minutos.",
   ruta: "/guia-interactiva-exani-ii",
 });
 

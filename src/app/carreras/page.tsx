@@ -15,7 +15,7 @@ import { hrefCarrera } from "@/lib/carreras";
 export const metadata: Metadata = metaPagina({
   titulo: "Carreras de la BUAP y su examen de admisión por área",
   descripcion:
-    "Ciencias Económico Administrativas, Ciencias Sociales y Humanidades, Ciencias Naturales y de Salud, e Ingenierías y Ciencias Exactas: sus carreras en la BUAP, qué trae su EXANI-II y un diagnóstico gratis para cada una.",
+    "Las carreras de la BUAP por área de conocimiento, qué trae su examen de admisión (EXANI-II) y un diagnóstico gratis para cada una.",
   ruta: "/carreras",
 });
 

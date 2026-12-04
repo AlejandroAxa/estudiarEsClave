@@ -13,7 +13,7 @@ import {
 export const metadata: Metadata = metaPagina({
   titulo: "Guía EXANI-II del CENEVAL para la BUAP: qué viene en el examen",
   descripcion:
-    "La guía del CENEVAL para el EXANI-II de la BUAP, en corto: cuántas preguntas trae cada área, cuánto tiempo tienes, qué mide y una guía interactiva para practicar gratis.",
+    "La guía del CENEVAL para el EXANI-II de la BUAP, en corto: cuántas preguntas trae cada área, cuánto tiempo tienes, qué mide y dónde practicar gratis.",
   ruta: "/guia",
 });
 export const revalidate = 3600;

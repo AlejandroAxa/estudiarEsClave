@@ -14,6 +14,11 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  // Versión en Markdown de las páginas públicas: /guia.md, /areas/fisica.md, /index.md.
+  async rewrites() {
+    // Antes de las páginas: si no, /areas/fisica.md caería en /areas/[slug].
+    return { beforeFiles: [{ source: "/:ruta(.+)\\.md", destination: "/md/:ruta" }], afterFiles: [], fallback: [] };
+  },
   async headers() {
     return [
       {
