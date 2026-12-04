@@ -2,6 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { FUENTE_EJE_CENTRAL_2026, FUENTE_MEXTUDIA_2026 } from "@/lib/fuentes-admision";
 import { jsonLd, ldMigas, ldPreguntas, metaPagina } from "@/lib/seo";
+import {
+  BadgeCheck, BookOpenCheck, Camera, ClipboardList, CreditCard, FileText, FolderPlus, GraduationCap, IdCard, Laptop, MapPin, MonitorCheck,
+  Printer, Trophy, UserPlus,
+} from "lucide-react";
+import { Encabezado, HeroEditorial } from "@/components/estilos/editorial";
+import { BandaGratis, LineaTiempo, PreguntasEditorial, RejillaIconos, SellosGratis } from "@/components/estilos/piezas";
 
 /**
  * «convocatoria buap 2027»: qué hay que hacer para registrarse, paso por paso.
@@ -36,11 +42,13 @@ const PASOS: [string, string, string][] = [
   ["Resultados", "18 de julio", "Se consultan en autoservicios con tu usuario y contraseña."],
 ];
 
+const ICONOS_PASOS = [FileText, FolderPlus, ClipboardList, UserPlus, CreditCard, BadgeCheck, Printer, MonitorCheck, Laptop, Trophy];
+
 const DOCUMENTOS = [
-  "Fotografía reciente a color, de frente y con fondo blanco liso, sin lentes ni gorra. Una selfie no sirve.",
-  "Identificación oficial con foto: INE, credencial de estudiante, licencia, cartilla o pasaporte.",
-  "Comprobante del cuestionario de contexto, si el sistema lo pide.",
-  "Los documentos extra que pida tu carrera, si es una de las que tienen requisitos adicionales.",
+  { icono: Camera, titulo: "Fotografía", texto: "Reciente, a color, de frente y con fondo blanco liso, sin lentes ni gorra. Una selfie no sirve." },
+  { icono: IdCard, titulo: "Identificación oficial", texto: "Con foto: INE, credencial de estudiante, licencia, cartilla o pasaporte." },
+  { icono: ClipboardList, titulo: "Cuestionario de contexto", texto: "El comprobante, si el sistema lo pide." },
+  { icono: FolderPlus, titulo: "Requisitos de tu carrera", texto: "Los documentos extra, si tu carrera es de las que tienen requisitos adicionales." },
 ];
 
 const PREGUNTAS = [
@@ -68,80 +76,146 @@ const PREGUNTAS = [
 
 export default function Convocatoria2027() {
   return (
-    <div className="wrap band pila angosto">
+    <div className="editorial">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(ldMigas([["Convocatoria BUAP 2027", "/convocatoria-buap-2027"]])) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(ldPreguntas(PREGUNTAS)) }} />
-      <h1 style={{ fontSize: "clamp(32px,5vw,56px)" }}>Convocatoria BUAP 2027: pasos para registrarte</h1>
-      <p className="lead">
-        Estos son los trámites, en orden, para presentar el examen de admisión a licenciatura de la BUAP. La convocatoria 2027 todavía no sale, así
-        que las fechas son las de 2026 y te sirven para calcular los tiempos.
-      </p>
+      <HeroEditorial
+        ceja="Licenciatura · Admisión 2027"
+        fondo={{ src: "/imagenes/campus-multiaulas.webp", ancho: 2400, alto: 1600 }}
+        titulo={<>Convocatoria BUAP 2027: pasos para registrarte</>}
+        sub={
+          <>
+            Diez trámites, <u>en orden</u>
+          </>
+        }
+        cifras={[
+          ["10", "Pasos del proceso"],
+          ["$750", "Costo del examen en 2026"],
+          ["23 feb", "Salió la de 2026"],
+          ["18 jul", "Resultados en 2026"],
+        ]}
+      >
+        <SellosGratis />
+      </HeroEditorial>
 
-      <section className="pila" aria-labelledby="pasos">
-        <h2 id="pasos">Los pasos de la convocatoria, en orden</h2>
-        <ol className="lista">
-          {PASOS.map(([paso, fecha, que]) => (
-            <li key={paso}>
-              <strong>{paso}</strong> (en 2026: {fecha}). {que}
-            </li>
-          ))}
-        </ol>
-        <p className="small">
-          ¿Quieres solo las fechas y la estructura del examen? Están en <Link href="/examen-admision-buap-2027">Examen de admisión BUAP 2027</Link>.
-        </p>
+      <section className="ed-papel">
+        <div className="wrap">
+          <p className="ed-intro ed-angosto" style={{ marginTop: 0, marginBottom: 48, textAlign: "center", fontSize: 19 }}>
+            Estos son los trámites, en orden, para presentar el examen de admisión a licenciatura de la BUAP. La convocatoria 2027 todavía no sale, así
+            que las fechas son las de 2026 y te sirven para calcular los tiempos.
+          </p>
+          <BandaGratis titulo="Mientras sale la convocatoria, practica" />
+        </div>
       </section>
 
-      <section className="pila" aria-labelledby="documentos">
-        <h2 id="documentos">Documentos para el registro</h2>
-        <ul className="lista">
-          {DOCUMENTOS.map((d) => (
-            <li key={d}>{d}</li>
-          ))}
-        </ul>
+      <section className="ed-oscuro" aria-labelledby="pasos">
+        <div className="wrap">
+          <Encabezado
+            ceja="Paso a paso"
+            titulo={
+              <span id="pasos">
+                Los pasos de la convocatoria, <span className="ed-acento">en orden</span>
+              </span>
+            }
+          />
+          <LineaTiempo
+            etiquetaFecha="Fechas de 2026"
+            hitos={PASOS.map(([paso, fecha, que], i) => ({ icono: ICONOS_PASOS[i] ?? FileText, titulo: paso, fecha: `2026: ${fecha}`, texto: que }))}
+          />
+          <p className="ed-letra-chica">
+            ¿Quieres solo las fechas y la estructura del examen? Están en <Link href="/examen-admision-buap-2027">Examen de admisión BUAP 2027</Link>.
+          </p>
+        </div>
       </section>
 
-      <section className="pila" aria-labelledby="antes">
-        <h2 id="antes">Qué hacer antes de que salga la convocatoria</h2>
-        <ol className="lista">
-          <li>
-            Decide tu carrera y tu sede. Revisa en <Link href="/carreras#todas">todas las carreras</Link> qué área de examen te toca, y si vas a
-            estudiar fuera de Puebla capital, mira las <Link href="/carreras/sedes">carreras de cada sede</Link>.
-          </li>
-          <li>Ten lista tu identificación oficial y tómate la fotografía con fondo blanco.</li>
-          <li>
-            Revisa que tu computadora sirva para el <Link href="/simulador-examen-buap">examen desde casa</Link>: cámara, micrófono e internet
-            estable.
-          </li>
-          <li>
-            Empieza a estudiar: haz el <Link href="/mini">mini diagnóstico gratis</Link> para saber qué área te cuesta más y revisa el{" "}
-            <Link href="/areas">temario</Link>.
-          </li>
-        </ol>
+      <section className="ed-papel" aria-labelledby="documentos">
+        <div className="wrap">
+          <Encabezado
+            ceja="Ten a la mano"
+            titulo={
+              <span id="documentos">
+                Documentos <span className="ed-acento">para el registro</span>
+              </span>
+            }
+          />
+          <RejillaIconos fichas={DOCUMENTOS} />
+        </div>
       </section>
 
-      <section className="pila" aria-labelledby="preguntas">
-        <h2 id="preguntas">Preguntas frecuentes</h2>
-        {PREGUNTAS.map((q) => (
-          <div key={q.p}>
-            <h3>{q.p}</h3>
-            <p>{q.r}</p>
+      <section className="ed-papel ed-borde-arriba" aria-labelledby="antes">
+        <div className="wrap">
+          <Encabezado
+            ceja="Desde hoy"
+            titulo={
+              <span id="antes">
+                Qué hacer antes de que <span className="ed-acento">salga la convocatoria</span>
+              </span>
+            }
+          />
+          <RejillaIconos
+            fichas={[
+              {
+                icono: MapPin,
+                titulo: "Decide tu carrera y tu sede",
+                texto: (
+                  <>
+                    Revisa en <Link href="/carreras#todas">todas las carreras</Link> qué área de examen te toca, y si vas a estudiar fuera de Puebla
+                    capital, mira las <Link href="/carreras/sedes">carreras de cada sede</Link>.
+                  </>
+                ),
+              },
+              { icono: IdCard, titulo: "Prepara tus documentos", texto: "Ten lista tu identificación oficial y tómate la fotografía con fondo blanco." },
+              {
+                icono: Laptop,
+                titulo: "Revisa tu computadora",
+                texto: (
+                  <>
+                    Que sirva para el <Link href="/simulador-examen-buap">examen desde casa</Link>: cámara, micrófono e internet estable.
+                  </>
+                ),
+              },
+              {
+                icono: BookOpenCheck,
+                titulo: "Empieza a estudiar",
+                texto: (
+                  <>
+                    Haz el <Link href="/mini">mini diagnóstico gratis</Link>, sin registro, para saber qué área te cuesta más, y revisa el{" "}
+                    <Link href="/areas">temario</Link>.
+                  </>
+                ),
+              },
+            ]}
+          />
+        </div>
+      </section>
+
+      <PreguntasEditorial preguntas={PREGUNTAS} />
+
+      <section className="ed-cierre">
+        <div className="wrap">
+          <span className="ed-ojo">
+            <GraduationCap size={14} aria-hidden style={{ verticalAlign: -2, marginRight: 6 }} />
+            Siguiente paso
+          </span>
+          <h2 className="ed-h2">
+            Llega a la convocatoria <span className="ed-acento">sabiendo qué estudiar.</span>
+          </h2>
+          <SellosGratis />
+          <div className="fila" style={{ justifyContent: "center" }}>
+            <Link className="ed-boton" href="/mini">
+              Hacer el mini diagnóstico
+            </Link>
+            <Link className="ed-boton sec" href="/examen-admision-buap-2027">
+              Ver el calendario y el examen
+            </Link>
           </div>
-        ))}
+          <p className="ed-letra-chica">
+            Fuentes: <a href={FUENTE_EJE_CENTRAL_2026}>nota de Eje Central sobre la convocatoria BUAP 2026</a> y el{" "}
+            <a href={FUENTE_MEXTUDIA_2026}>resumen de la convocatoria 2026 de Mextudia</a>. Estudiar es Clave no tiene relación con la BUAP. Si algo
+            cambia, vale lo que diga la convocatoria oficial de tu año.
+          </p>
+        </div>
       </section>
-
-      <p className="small">
-        Fuentes: <a href={FUENTE_EJE_CENTRAL_2026}>nota de Eje Central sobre la convocatoria BUAP 2026</a> y el{" "}
-        <a href={FUENTE_MEXTUDIA_2026}>resumen de la convocatoria 2026 de Mextudia</a>. Estudiar es Clave no tiene relación con la BUAP. Si algo
-        cambia, vale lo que diga la convocatoria oficial de tu año.
-      </p>
-      <div className="fila">
-        <Link className="btn" href="/mini">
-          Hacer el mini diagnóstico gratis
-        </Link>
-        <Link className="btn sec" href="/examen-admision-buap-2027">
-          Ver el calendario y el examen
-        </Link>
-      </div>
     </div>
   );
 }

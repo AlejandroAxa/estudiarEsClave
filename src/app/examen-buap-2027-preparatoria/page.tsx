@@ -4,6 +4,7 @@ import { Plus } from "lucide-react";
 import { jsonLd, ldMigas, ldPreguntas, metaPagina } from "@/lib/seo";
 import { COMUNES_BUAP, ESTRUCTURAS_BUAP, FUENTE_BUAP, areaPorSlug } from "@/lib/areas-exani";
 import { Encabezado, HeroEditorial } from "@/components/estilos/editorial";
+import { SellosGratis } from "@/components/estilos/piezas";
 
 /**
  * Página para quien busca «BUAP 2027 preparatoria» y está en la prepa: le
@@ -127,7 +128,9 @@ export default function Buap2027Preparatoria() {
           ["5 h", "Tiempo máximo"],
           ["0", "Puntos menos por error"],
         ]}
-      />
+      >
+        <SellosGratis />
+      </HeroEditorial>
 
       <section className="ed-papel">
         <div className="wrap">

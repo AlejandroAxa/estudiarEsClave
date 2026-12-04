@@ -4,6 +4,7 @@ import { Plus } from "lucide-react";
 import { jsonLd, ldMigas, ldPreguntas, metaPagina } from "@/lib/seo";
 import { areaPorSlug, FUENTE_BUAP } from "@/lib/areas-exani";
 import { Encabezado, HeroEditorial } from "@/components/estilos/editorial";
+import { SellosGratis } from "@/components/estilos/piezas";
 import { PreguntaInteractiva } from "@/components/pregunta-interactiva";
 
 /**
@@ -103,7 +104,9 @@ export default function GuiaInteractiva() {
           ["20 min", "Mini diagnóstico gratis"],
           ["0", "Puntos menos por error"],
         ]}
-      />
+      >
+        <SellosGratis />
+      </HeroEditorial>
 
       <section className="ed-papel">
         <div className="wrap">
