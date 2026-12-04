@@ -32,6 +32,8 @@ const FUENTES: [RegExp, string[]][] = [
   [/^\/mini$/, ["app/mini/page.tsx"]],
   [/^\/carreras$/, ["app/carreras/page.tsx", "lib/areas-generales.ts"]],
   [/^\/carreras\/medicina$/, ["app/carreras/medicina/page.tsx"]],
+  [/^\/carreras\/sedes$/, ["app/carreras/sedes/page.tsx", "lib/sedes.ts"]],
+  [/^\/carreras\/sedes\/[^/]+$/, ["app/carreras/sedes/[sede]/page.tsx", "lib/sedes.ts"]],
   [/^\/carreras\/[^/]+$/, ["app/carreras/[slug]/page.tsx", "lib/areas-generales.ts"]],
   [/^\/carreras\/[^/]+\/[^/]+$/, ["app/carreras/[slug]/[carrera]/page.tsx", "lib/areas-generales.ts", "lib/carreras.ts", "lib/areas-exani.ts"]],
   [/^\/areas$/, ["app/areas/page.tsx", "lib/areas-exani.ts"]],

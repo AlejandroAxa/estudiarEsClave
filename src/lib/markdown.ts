@@ -97,7 +97,7 @@ function enLinea(n: Nodo, base: string): string {
 
 /** Dos etiquetas seguidas sin espacio (`<span>10</span><span>reactivos</span>`) se separan con uno. */
 function pegar(a: string, b: string, separar: boolean) {
-  return separar && a && b && !/\s$/.test(a) && !/^\s/.test(b) ? `${a} ${b}` : a + b;
+  return separar && a && b && !/\s$/.test(a) && !/^[\s,.;:)»]/.test(b) ? `${a} ${b}` : a + b;
 }
 
 function linea(h: Nodo | string, base: string): string {

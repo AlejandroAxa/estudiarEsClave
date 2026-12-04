@@ -5,6 +5,7 @@
 import { AREAS } from "./areas-exani";
 import { AREAS_GENERALES } from "./areas-generales";
 import { todasLasCarreras } from "./carreras";
+import { SEDES } from "./sedes";
 
 // /prepa no va: es «próximamente» y tiene noindex hasta que exista el simulador del EXANI-I.
 export function rutasPublicas(): string[] {
@@ -18,6 +19,8 @@ export function rutasPublicas(): string[] {
     ...AREAS_GENERALES.map((a) => `/carreras/${a.slug}`),
     "/carreras/medicina",
     ...todasLasCarreras().map((c) => `/carreras/${c.area.slug}/${c.slug}`),
+    "/carreras/sedes",
+    ...SEDES.map((s) => `/carreras/sedes/${s.slug}`),
     "/areas",
     ...AREAS.map((a) => `/areas/${a.slug}`),
     "/planes",
@@ -58,6 +61,13 @@ export function mapaPublico(): SeccionMapa[] {
         ...AREAS_GENERALES.map((a) => ({ nombre: a.nombre, ruta: `/carreras/${a.slug}` })),
         { nombre: "Medicina (EXANI-II y EIPM)", ruta: "/carreras/medicina" },
         ...todasLasCarreras().map((c) => ({ nombre: c.nombre, ruta: `/carreras/${c.area.slug}/${c.slug}`, nota: c.area.nombre })),
+      ],
+    },
+    {
+      titulo: "Carreras de la BUAP por sede regional",
+      paginas: [
+        { nombre: "Todas las sedes regionales de la BUAP", ruta: "/carreras/sedes" },
+        ...SEDES.map((s) => ({ nombre: `Carreras BUAP en ${s.nombre}`, ruta: `/carreras/sedes/${s.slug}`, nota: `Complejo Regional ${s.complejo}` })),
       ],
     },
     {

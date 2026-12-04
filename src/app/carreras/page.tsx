@@ -127,6 +127,13 @@ export default function AreasGenerales() {
               <Link href="/carreras/medicina">Mira la ruta de Medicina</Link>.
             </p>
           </aside>
+          <aside className="ed-nota">
+            <span className="ed-ojo">¿Vas a estudiar fuera de Puebla capital?</span>
+            <p>
+              La BUAP tiene sedes en Tehuacán, Teziutlán, Atlixco, Zacatlán, Zacapoaxtla, Cuetzalan y otros municipios.{" "}
+              <Link href="/carreras/sedes">Mira qué carreras hay en cada sede</Link>.
+            </p>
+          </aside>
           <section id="todas" className="ed-indice" aria-labelledby="todas-t">
             <Encabezado ceja="Índice A–Z" titulo={<span id="todas-t">Todas las carreras, una página cada una.</span>}>
               <p className="ed-intro">

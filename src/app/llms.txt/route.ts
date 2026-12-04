@@ -34,7 +34,8 @@ export function GET() {
     "## Optional",
     "",
     `- [Las ${todasLasCarreras().length} carreras de la BUAP con su examen de admisión](${base}/sitemap.md)`,
-    ...secciones[3].paginas.map((p) => `- [${p.nombre}](${md(p.ruta)})`),
+    `- [Carreras de la BUAP por sede regional (Tehuacán, Teziutlán, Atlixco, Zacatlán…)](${md("/carreras/sedes")})`,
+    ...secciones[4].paginas.map((p) => `- [${p.nombre}](${md(p.ruta)})`),
     "",
   ];
   return new Response(lineas.join("\n"), { headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=0, s-maxage=3600" } });

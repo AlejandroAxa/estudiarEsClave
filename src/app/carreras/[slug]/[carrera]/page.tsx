@@ -9,6 +9,7 @@ import { AREAS, COMUNES_BUAP, areaPorSlug } from "@/lib/areas-exani";
 import { totalCarreras } from "@/lib/areas-generales";
 import { ENFOQUE_GRUPO, carreraPorSlug, hrefCarrera, todasLasCarreras } from "@/lib/carreras";
 import { muestrasPublicas } from "@/lib/consultas";
+import { sedesDeCarrera } from "@/lib/sedes";
 import { IconoArea } from "@/components/area-exani";
 import { DibujoMotivo } from "@/components/motivo-area";
 import { Enunciado, Explicacion, Formula } from "@/components/formula";
@@ -313,6 +314,18 @@ export default async function PaginaCarrera({ params }: Params) {
                 Las {totalCarreras(a)} de {a.corto}
               </Link>
             </div>
+            {sedesDeCarrera(c.nombre).length > 0 && (
+              <p className="small">
+                {c.nombre} también se ofrece en sedes regionales de la BUAP:{" "}
+                {sedesDeCarrera(c.nombre).map((x, i, todas) => (
+                  <span key={x.slug}>
+                    {i > 0 && (i === todas.length - 1 ? " y " : ", ")}
+                    <Link href={`/carreras/sedes/${x.slug}`}>{x.nombre}</Link>
+                  </span>
+                ))}
+                . Revisa en la convocatoria si abre en tu sede.
+              </p>
+            )}
           </nav>
         </div>
       </section>

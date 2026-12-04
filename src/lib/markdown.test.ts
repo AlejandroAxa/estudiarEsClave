@@ -30,3 +30,11 @@ describe("htmlAMarkdown", () => {
     expect(metaDeHtml(pagina(""))).toEqual({ titulo: "Hola & adiós", descripcion: "Desc", canonica: `${B}/x` });
   });
 });
+
+describe("htmlAMarkdown, puntuación", () => {
+  it("no pone espacio antes de una coma que sigue a una liga", () => {
+    expect(htmlAMarkdown(`<main><p><span><a href="/a">A</a></span><span>, </span><span><a href="/b">B</a></span></p></main>`, B)).toBe(
+      "[A](https://ejemplo.mx/a), [B](https://ejemplo.mx/b)",
+    );
+  });
+});
