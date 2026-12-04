@@ -6,8 +6,9 @@ import { ESTADOS, estadoPorSlug, OTRO_EXAMEN, siglasDe } from "@/lib/estados";
 import { elQueQuepa, jsonLd, LARGO_DESCRIPCION, ldMigas, ldPreguntas, metaPagina } from "@/lib/seo";
 import { Ban, GraduationCap } from "lucide-react";
 import { Encabezado, HeroEditorial } from "@/components/estilos/editorial";
-import { BandaGratis, BarraReparto, MigasOscuras, PreguntasEditorial, RejillaIconos, SellosGratis, type Parte } from "@/components/estilos/piezas";
-import { IlustracionArea, acentoDe } from "@/components/ilustracion-area";
+import { BandaGratis, BarraReparto, MigasOscuras, PreguntasEditorial, RejillaIconos, SellosGratis, TarjetasModulo, type Parte } from "@/components/estilos/piezas";
+import { IconoArea } from "@/components/area-exani";
+import { acentoDe } from "@/components/ilustracion-area";
 
 export const dynamicParams = false;
 
@@ -175,19 +176,17 @@ export default async function PaginaEstado({ params }: Params) {
               </span>
             }
           >
-            <p className="ed-intro">Toca uno para ver su temario, la bibliografía que recomienda el CENEVAL y una pregunta resuelta.</p>
+            <p className="ed-intro">Tu universidad elige cuáles presentas según tu carrera. Toca uno para ver su temario, la bibliografía que recomienda el CENEVAL y una pregunta resuelta.</p>
           </Encabezado>
-          <ul className="ed-modulos ed-modulos-chicos">
-            {ESPECIFICOS.map((a) => (
-              <li key={a.slug} style={{ "--acento": acentoDe(a.slug) } as React.CSSProperties}>
-                <IlustracionArea slug={a.slug} />
-                <h3>
-                  <Link href={`/areas/${a.slug}`}>{a.nombre}</Link>
-                </h3>
-                <p>{a.reactivos} preguntas</p>
-              </li>
-            ))}
-          </ul>
+          <TarjetasModulo
+            modulos={ESPECIFICOS.map((a) => ({
+              href: `/areas/${a.slug}`,
+              icono: <IconoArea nombre={a.icono} size={24} color={acentoDe(a.slug)} />,
+              nombre: a.nombre,
+              detalle: `${a.reactivos} preguntas · ${a.subareas.length} ${a.subareas.length === 1 ? "subárea" : "subáreas"}`,
+              acento: acentoDe(a.slug),
+            }))}
+          />
         </div>
       </section>
 

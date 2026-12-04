@@ -191,3 +191,87 @@ export function PreguntasEditorial({ preguntas, titulo = "Preguntas frecuentes",
     </section>
   );
 }
+
+export type Ruta = {
+  href: string;
+  icono: LucideIcon;
+  acento: string;
+  titulo: string;
+  /** Carreras de ejemplo, para que se entienda a quién le toca. */
+  ejemplos: string[];
+  /** Módulos que se suman a las áreas comunes: [nombre, preguntas]. */
+  modulos: [string, number][];
+  /** Preguntas de las áreas comunes, para la barrita del examen. */
+  comunes: number;
+};
+
+/**
+ * Tarjeta completa y clicable de un área de examen: icono de las carreras,
+ * ejemplos, la barrita de cómo queda su examen y una llamada «Ver temario».
+ */
+export function TarjetasRuta({ rutas, cta = "Ver carreras y temario" }: { rutas: Ruta[]; cta?: string }) {
+  return (
+    <ul className="ed-rutas">
+      {rutas.map((r) => {
+        const total = r.comunes + r.modulos.reduce((s, [, n]) => s + n, 0);
+        const I = r.icono;
+        return (
+          <li key={r.href} style={{ "--acento": r.acento } as React.CSSProperties}>
+            <Link href={r.href}>
+              <span className="ed-rutas-icono" aria-hidden>
+                <I size={28} strokeWidth={1.75} />
+              </span>
+              <span className="ed-rutas-ceja">Si vas por</span>
+              <b className="ed-rutas-titulo">{r.titulo}</b>
+              <span className="ed-rutas-ejemplos">Ej.: {r.ejemplos.join(", ")}</span>
+              <span className="ed-rutas-examen">
+                <span className="ed-rutas-barra" aria-hidden>
+                  <i style={{ flexGrow: r.comunes }} />
+                  {r.modulos.map(([m, n], k) => (
+                    <i key={m} className={k === 0 ? "uno" : "dos"} style={{ flexGrow: n }} />
+                  ))}
+                </span>
+                <span className="ed-rutas-modulos">
+                  <span>
+                    <i className="comun" aria-hidden /> Áreas comunes · {r.comunes}
+                  </span>
+                  {r.modulos.map(([m, n], k) => (
+                    <span key={m}>
+                      <i className={k === 0 ? "uno" : "dos"} aria-hidden /> {m} · {n}
+                    </span>
+                  ))}
+                </span>
+                <span className="ed-rutas-total">{total} preguntas en tu examen</span>
+              </span>
+              <span className="ed-rutas-cta">
+                {cta} <span aria-hidden>→</span>
+              </span>
+            </Link>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+/** Módulo del examen como tarjeta clicable: icono, nombre, preguntas y «Ver temario». */
+export function TarjetasModulo({ modulos }: { modulos: { href: string; icono: React.ReactNode; nombre: string; detalle: string; acento: string }[] }) {
+  return (
+    <ul className="ed-modulo-enlaces">
+      {modulos.map((m) => (
+        <li key={m.href} style={{ "--acento": m.acento } as React.CSSProperties}>
+          <Link href={m.href}>
+            <span className="ed-rutas-icono" aria-hidden>
+              {m.icono}
+            </span>
+            <b>{m.nombre}</b>
+            <small>{m.detalle}</small>
+            <span className="ed-rutas-cta">
+              Ver temario <span aria-hidden>→</span>
+            </span>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}

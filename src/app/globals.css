@@ -7459,3 +7459,157 @@ ol.lista {
 .ed-iconos-oscuro a {
   color: var(--lc) !important;
 }
+
+/* Tarjetas clicables de área de examen y de módulo */
+.ed-rutas,
+.ed-modulo-enlaces {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+}
+.ed-rutas {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+}
+.ed-modulo-enlaces {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+}
+.ed-rutas a,
+.ed-modulo-enlaces a {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+  padding: 24px 22px 20px;
+  border-radius: 6px;
+  background: #fff;
+  border: 1px solid rgba(15, 31, 46, 0.12);
+  border-top: 4px solid var(--acento);
+  color: var(--e-tinta) !important;
+  text-decoration: none !important;
+  box-shadow: 0 10px 24px -20px rgba(11, 29, 46, 0.55);
+  transition: translate 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+.ed-rutas a:hover,
+.ed-modulo-enlaces a:hover {
+  translate: 0 -4px;
+  box-shadow: 0 22px 36px -22px rgba(11, 29, 46, 0.6);
+  border-color: rgba(0, 98, 143, 0.45);
+  border-top-color: var(--acento);
+}
+.ed-rutas-icono {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: var(--e-oscuro, #0a171e);
+  color: var(--acento);
+  margin-bottom: 6px;
+}
+.ed-modulo-enlaces .ed-rutas-icono {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+}
+.ed-rutas-ceja {
+  font: 800 11px/1 var(--sans);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--e-gris);
+}
+.ed-rutas-titulo {
+  font: 800 19px/1.2 var(--sans);
+}
+.ed-rutas-ejemplos {
+  font-size: 14px;
+  color: var(--e-gris);
+}
+.ed-rutas-examen {
+  display: grid;
+  gap: 8px;
+  margin-top: 6px;
+  padding-top: 14px;
+  border-top: 1px dashed rgba(15, 31, 46, 0.18);
+}
+.ed-rutas-barra {
+  display: flex;
+  gap: 2px;
+  height: 10px;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.ed-rutas-barra i,
+.ed-rutas-modulos i {
+  background: #c9d3d8;
+}
+.ed-rutas-barra i.uno,
+.ed-rutas-modulos i.uno {
+  background: var(--acento);
+}
+.ed-rutas-barra i.dos,
+.ed-rutas-modulos i.dos {
+  background: color-mix(in srgb, var(--acento) 55%, #0a171e);
+}
+.ed-rutas-modulos {
+  display: grid;
+  gap: 4px;
+  font-size: 13px;
+  color: #3d474c;
+}
+.ed-rutas-modulos > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ed-rutas-modulos i {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+.ed-rutas-total {
+  font: 800 12px/1 var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #00628f;
+}
+.ed-modulo-enlaces b {
+  font: 800 16px/1.25 var(--sans);
+}
+.ed-modulo-enlaces small {
+  font-size: 13px;
+  color: var(--e-gris);
+}
+.ed-rutas-cta {
+  margin-top: auto;
+  padding-top: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font: 800 13px/1 var(--sans);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--azul);
+}
+.ed-rutas-cta span {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--azul);
+  color: #fff;
+  font-size: 16px;
+  transition: translate 0.2s;
+}
+.ed-rutas a:hover .ed-rutas-cta span,
+.ed-modulo-enlaces a:hover .ed-rutas-cta span {
+  translate: 4px 0;
+}
+.ed-rutas a:focus-visible,
+.ed-modulo-enlaces a:focus-visible {
+  outline: 3px solid #00628f;
+  outline-offset: 3px;
+}

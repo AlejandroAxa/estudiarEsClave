@@ -5,10 +5,11 @@ import { ciclo } from "@/lib/consultas";
 import { formatoFecha } from "@/lib/fechas";
 import { SEDES } from "@/lib/sedes";
 import { jsonLd, ldMigas, ldPreguntas, metaPagina } from "@/lib/seo";
-import { BadgeCheck, CalendarDays, ClipboardList, CreditCard, FileText, Laptop, MonitorCheck, Printer, Trophy, UserPlus } from "lucide-react";
+import { BadgeCheck, Briefcase, CalendarDays, DraftingCompass, Microscope, Stethoscope, UsersRound, ClipboardList, CreditCard, FileText, Laptop, MonitorCheck, Printer, Trophy, UserPlus } from "lucide-react";
 import { Encabezado, HeroEditorial } from "@/components/estilos/editorial";
-import { BandaGratis, BarraReparto, LineaTiempo, PreguntasEditorial, SellosGratis, type Parte } from "@/components/estilos/piezas";
-import { IlustracionArea, acentoDe } from "@/components/ilustracion-area";
+import { BandaGratis, BarraReparto, LineaTiempo, PreguntasEditorial, SellosGratis, TarjetasRuta, type Parte, type Ruta } from "@/components/estilos/piezas";
+import { AREAS_GENERALES } from "@/lib/areas-generales";
+import { acentoDe } from "@/components/ilustracion-area";
 
 /**
  * La página para «examen de la BUAP» con el año: cuándo es, qué examen aplica,
@@ -43,6 +44,47 @@ const CALENDARIO_2026: [string, string][] = [
 
 const TOTAL_COMUNES = COMUNES_BUAP.reduce((s, [, , n]) => s + n, 0);
 const nombreArea = (slug: string) => AREAS.find((a) => a.slug === slug)?.nombre ?? slug;
+
+const ICONO_AREA: Record<string, typeof Briefcase> = {
+  "ciencias-economico-administrativas": Briefcase,
+  "ciencias-sociales-y-humanidades": UsersRound,
+  "ciencias-naturales-y-de-salud": Microscope,
+  "ingenierias-y-ciencias-exactas": DraftingCompass,
+};
+
+/** Una tarjeta por área de conocimiento y otra para Medicina, con carreras de ejemplo y cómo queda su examen. */
+const RUTAS: Ruta[] = [
+  ...ESTRUCTURAS_BUAP.map((e) => {
+    const ag = AREAS_GENERALES.find((a) => a.slug === e.modulo);
+    return {
+      href: `/carreras/${e.modulo}`,
+      icono: ICONO_AREA[e.modulo] ?? Briefcase,
+      acento: ag?.acento ?? acentoDe(e.modulo),
+      titulo: e.area,
+      ejemplos: (ag?.grupos ?? [])
+        .map((g) => g.carreras.find((c) => c !== "Medicina"))
+        .filter((c): c is string => Boolean(c))
+        .slice(0, 3),
+      modulos: [
+        [nombreArea(e.general), 24],
+        [nombreArea(e.modulo), 24],
+      ] as [string, number][],
+      comunes: TOTAL_COMUNES,
+    };
+  }),
+  {
+    href: "/carreras/medicina",
+    icono: Stethoscope,
+    acento: "#F4B8D9",
+    titulo: "Medicina",
+    ejemplos: ["Médico Cirujano"],
+    modulos: [
+      ["Premedicina", 48],
+      ["Razonamiento clínico avanzado", 20],
+    ],
+    comunes: TOTAL_COMUNES,
+  },
+];
 
 /** Colores de la barra de reparto: los de cada área y dos tonos de cian para los módulos de tu carrera. */
 const REPARTO: Parte[] = [
@@ -181,27 +223,9 @@ export default async function ExamenBuap2027() {
               </span>
             }
           >
-            <p className="ed-intro">Los dos módulos que presentas dependen del área de tu carrera. Toca uno para ver su temario, su bibliografía y una pregunta resuelta.</p>
+            <p className="ed-intro">Los dos módulos que presentas dependen del área de tu carrera. Busca la tuya y tócala para ver sus carreras, el temario de cada módulo y una pregunta resuelta.</p>
           </Encabezado>
-          <ul className="ed-modulos">
-            {ESTRUCTURAS_BUAP.map((e) => (
-              <li key={e.area} style={{ "--acento": acentoDe(e.modulo) } as React.CSSProperties}>
-                <IlustracionArea slug={e.modulo} />
-                <h3>{e.area}</h3>
-                <p>
-                  <Link href={`/areas/${e.general}`}>{nombreArea(e.general)}</Link> y <Link href={`/areas/${e.modulo}`}>{nombreArea(e.modulo)}</Link>
-                </p>
-              </li>
-            ))}
-            <li style={{ "--acento": acentoDe("razonamiento-clinico-avanzado") } as React.CSSProperties}>
-              <IlustracionArea slug="razonamiento-clinico-avanzado" />
-              <h3>Medicina</h3>
-              <p>
-                <Link href="/areas/premedicina">Premedicina</Link> y <Link href="/areas/razonamiento-clinico-avanzado">Razonamiento clínico avanzado</Link>, y
-                después las áreas comunes
-              </p>
-            </li>
-          </ul>
+          <TarjetasRuta rutas={RUTAS} />
           <p className="ed-letra-chica">
             Todo el temario está en <Link href="/areas">Temario del EXANI-II</Link>. Si no sabes en qué área cae tu carrera, búscala en{" "}
             <Link href="/carreras#todas">todas las carreras</Link>. Si vas a estudiar fuera de Puebla capital, mira las{" "}
