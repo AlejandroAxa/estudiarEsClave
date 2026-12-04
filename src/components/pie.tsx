@@ -31,6 +31,7 @@ export function Pie() {
           <Link href="/carreras#todas">Todas las carreras (A–Z)</Link>
           <Link href="/carreras/sedes">Carreras por sede regional</Link>
           <Link href="/areas">Áreas del examen (temarios)</Link>
+          <Link href="/exani-ii-por-estado">EXANI-II en otros estados</Link>
           <Link href="/carreras/medicina">Medicina BUAP</Link>
           <Link href="/prepa">Prepa (EXANI-I)</Link>
           <Link href="/planes">Planes</Link>
