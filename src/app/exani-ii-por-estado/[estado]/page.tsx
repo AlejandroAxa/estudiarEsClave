@@ -6,7 +6,8 @@ import { ESTADOS, estadoPorSlug, OTRO_EXAMEN, siglasDe } from "@/lib/estados";
 import { elQueQuepa, jsonLd, LARGO_DESCRIPCION, ldMigas, ldPreguntas, metaPagina } from "@/lib/seo";
 import { Ban, GraduationCap } from "lucide-react";
 import { Encabezado, HeroEditorial } from "@/components/estilos/editorial";
-import { BandaGratis, BarraReparto, MigasOscuras, PreguntasEditorial, RejillaIconos, SellosGratis, TarjetasModulo, type Parte } from "@/components/estilos/piezas";
+import { fotoDe } from "@/lib/fotos-estados";
+import { BandaGratis, BarraReparto, FotoConCredito, MigasOscuras, PreguntasEditorial, RejillaIconos, SellosGratis, TarjetasModulo, type Parte } from "@/components/estilos/piezas";
 import { IconoArea } from "@/components/area-exani";
 import { acentoDe } from "@/components/ilustracion-area";
 
@@ -68,6 +69,7 @@ export default async function PaginaEstado({ params }: Params) {
       r: `Lo dice la convocatoria de la ${u.siglas}, que se publica en su sitio oficial. Las fechas cambian cada año, así que revísala antes de pagar o registrarte.`,
     },
   ];
+  const foto = fotoDe(e.slug);
   return (
     <div className="editorial">
       <script
@@ -78,7 +80,7 @@ export default async function PaginaEstado({ params }: Params) {
       <HeroEditorial
         arriba={<MigasOscuras ruta={[["EXANI-II por estado", "/exani-ii-por-estado"], [e.nombre]]} />}
         ceja={`Admisión a licenciatura · ${siglasDe(e)}`}
-        fondo={{ src: "/imagenes/guia-buap.webp", ancho: 1600, alto: 1067 }}
+        fondo={foto ?? { src: "/imagenes/guia-buap.webp", ancho: 1600, alto: 1067 }}
         titulo={<>EXANI-II en {e.nombre}</>}
         sub={
           <>
@@ -110,6 +112,7 @@ export default async function PaginaEstado({ params }: Params) {
               entrar a licenciatura. Aquí ves qué evalúa el examen y cómo practicarlo.
             </p>
           </Encabezado>
+          {foto && <FotoConCredito foto={foto} />}
           <RejillaIconos
             fichas={[
               ...e.universidades.map((x) => ({
