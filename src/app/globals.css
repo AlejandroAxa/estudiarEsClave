@@ -7680,3 +7680,105 @@ ol.lista {
 .ed-modulo-enlaces a:hover .ed-rutas-cta {
   background: var(--azul-hover);
 }
+
+/* Animaciones de las tarjetas de área y de módulo */
+@media (prefers-reduced-motion: no-preference) {
+  /* Al llegar a la vista: suben y aparecen, una tras otra */
+  @supports (animation-timeline: view()) {
+    .ed-rutas > li,
+    .ed-modulo-enlaces > li {
+      animation: ed-entra linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+    .ed-rutas > li:nth-child(3n + 2),
+    .ed-modulo-enlaces > li:nth-child(4n + 2) {
+      animation-range: entry 8% entry 78%;
+    }
+    .ed-rutas > li:nth-child(3n),
+    .ed-modulo-enlaces > li:nth-child(4n + 3) {
+      animation-range: entry 16% entry 86%;
+    }
+    .ed-modulo-enlaces > li:nth-child(4n) {
+      animation-range: entry 24% entry 94%;
+    }
+    /* La barrita del examen se llena de izquierda a derecha */
+    .ed-rutas-barra {
+      transform-origin: left center;
+      animation: ed-llena linear both;
+      animation-timeline: view();
+      animation-range: entry 30% cover 35%;
+    }
+  }
+  @keyframes ed-entra {
+    from {
+      opacity: 0;
+      transform: translateY(36px) scale(0.97);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes ed-llena {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  /* Al pasar el cursor: el icono da un brinco y el botón lanza un destello */
+  .ed-rutas a:hover .ed-rutas-icono,
+  .ed-modulo-enlaces a:hover .ed-rutas-icono {
+    animation: ed-brinco 0.5s ease;
+  }
+  @keyframes ed-brinco {
+    0%,
+    100% {
+      transform: none;
+    }
+    35% {
+      transform: translateY(-6px) rotate(-6deg);
+    }
+    70% {
+      transform: translateY(1px) rotate(2deg);
+    }
+  }
+  .ed-rutas-cta {
+    position: relative;
+    overflow: hidden;
+  }
+  .ed-rutas-cta::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 -60%;
+    width: 50%;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+    transform: skewX(-20deg);
+    pointer-events: none;
+  }
+  .ed-rutas a:hover .ed-rutas-cta::before,
+  .ed-modulo-enlaces a:hover .ed-rutas-cta::before {
+    animation: ed-destello 0.7s ease;
+  }
+  @keyframes ed-destello {
+    to {
+      left: 130%;
+    }
+  }
+  .ed-rutas a:hover .ed-rutas-cta span,
+  .ed-modulo-enlaces a:hover .ed-rutas-cta span {
+    animation: ed-flecha 0.9s ease-in-out infinite;
+  }
+  @keyframes ed-flecha {
+    0%,
+    100% {
+      translate: 0 0;
+    }
+    50% {
+      translate: 5px 0;
+    }
+  }
+}
