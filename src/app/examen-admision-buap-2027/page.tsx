@@ -69,8 +69,8 @@ export default async function ExamenBuap2027() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(ldPreguntas(PREGUNTAS)) }} />
       <h1 style={{ fontSize: "clamp(32px,5vw,56px)" }}>Examen de admisión BUAP 2027</h1>
       <p className="lead">
-        Cuándo es, qué examen aplica la BUAP, cuántas preguntas tiene y qué estudiar. Si vas a entrar a licenciatura en 2027, esto es lo que necesitas
-        saber antes de que salga la convocatoria.
+        Si quieres entrar a licenciatura en la BUAP en 2027, aquí ves cuándo sería el examen según el calendario de 2026, qué examen aplica, cuántas
+        preguntas tiene y qué temas estudiar.
       </p>
 
       <section className="pila" aria-labelledby="cuando">
@@ -82,7 +82,7 @@ export default async function ExamenBuap2027() {
         ) : (
           <p>
             Todavía no hay fecha oficial: la BUAP la publica en su convocatoria, que en 2026 salió el 23 de febrero. Mientras tanto, este fue el
-            calendario de licenciatura de 2026. Sirve para darte una idea de los tiempos, pero <strong>no son las fechas de 2027</strong>.
+            calendario de licenciatura de 2026. Sirve para darte una idea de los tiempos, pero las de 2027 pueden cambiar.
           </p>
         )}
         <table className="tabla">
@@ -105,7 +105,8 @@ export default async function ExamenBuap2027() {
           </tbody>
         </table>
         <p className="small">
-          Fuente: <a href={FUENTE_2026}>nota de Eje Central sobre la convocatoria BUAP 2026</a> (25 de febrero de 2026).
+          Fuente: <a href={FUENTE_2026}>nota de Eje Central sobre la convocatoria BUAP 2026</a> (25 de febrero de 2026). Qué hacer en cada etapa:{" "}
+          <Link href="/convocatoria-buap-2027">pasos de la convocatoria</Link>.
         </p>
       </section>
 
@@ -121,7 +122,7 @@ export default async function ExamenBuap2027() {
       <section className="pila" aria-labelledby="cuantas">
         <h2 id="cuantas">¿Cuántas preguntas tiene el examen de la BUAP?</h2>
         <p>
-          <strong>190 preguntas</strong> de opción múltiple, o 210 si vas por Medicina. Tienes hasta 5 horas, cada pregunta tiene 3 opciones y equivocarte no te resta puntos. Así se reparten:
+          Son 190 preguntas de opción múltiple, o 210 si vas por Medicina. Tienes hasta 5 horas, cada pregunta tiene 3 opciones y equivocarte no te resta puntos. Así se reparten:
         </p>
         <table className="tabla">
           <thead>
@@ -165,7 +166,7 @@ export default async function ExamenBuap2027() {
       <section className="pila" aria-labelledby="temario">
         <h2 id="temario">Temario del examen BUAP por área</h2>
         <p>Los dos módulos que presentas dependen del área de tu carrera:</p>
-        <ul>
+        <ul className="lista">
           {ESTRUCTURAS_BUAP.map((e) => (
             <li key={e.area}>
               <strong>{e.area}:</strong> <Link href={`/areas/${e.general}`}>{nombreArea(e.general)}</Link> y{" "}
@@ -195,8 +196,8 @@ export default async function ExamenBuap2027() {
       </section>
 
       <p className="small">
-        ¿Todavía vas en la prepa? Mira <Link href="/examen-buap-2027-preparatoria">cómo prepararte desde la preparatoria</Link>. Estudiar es Clave no
-        tiene relación con el CENEVAL ni con la BUAP; la convocatoria de tu año es la que manda.
+        Antes del examen hay un examen de práctica oficial para revisar tu equipo: mira <Link href="/simulador-examen-buap">el simulador del examen BUAP</Link>. ¿Todavía vas en la prepa? Mira <Link href="/examen-buap-2027-preparatoria">cómo prepararte desde la preparatoria</Link>. Estudiar es Clave no
+        tiene relación con el CENEVAL ni con la BUAP, y ante cualquier diferencia vale la convocatoria de tu año.
       </p>
       <div className="fila">
         <Link className="btn" href="/mini">

@@ -6750,3 +6750,19 @@ h1 .carrera-ceja {
   text-decoration: underline;
   text-underline-offset: 2px;
 }
+
+/* Listas con viñeta o número en las páginas de texto (convocatoria, sedes, simulador). */
+.lista {
+  padding-left: 1.4em;
+  display: grid;
+  gap: 8px;
+}
+ul.lista {
+  list-style: disc;
+}
+ol.lista {
+  list-style: decimal;
+}
+.lista li::marker {
+  color: var(--acento, currentColor);
+}

@@ -28,7 +28,7 @@ export default function Sedes() {
       {COMPLEJOS.map((complejo) => (
         <section key={complejo} className="pila" aria-labelledby={`complejo-${complejo}`}>
           <h2 id={`complejo-${complejo}`}>Complejo Regional {complejo}</h2>
-          <ul>
+          <ul className="lista">
             {SEDES.filter((s) => s.complejo === complejo).map((s) => (
               <li key={s.slug}>
                 <Link href={`/carreras/sedes/${s.slug}`}>{s.nombre}</Link>: {s.carreras.join(", ")}
@@ -39,8 +39,8 @@ export default function Sedes() {
       ))}
       <p className="small">
         Fuentes: <a href={FUENTE_SEDES}>resumen de matrícula 2023-2024 de la BUAP</a> (carreras por municipio) y la{" "}
-        <a href={FUENTE_OFERTA}>oferta educativa de la BUAP</a> (consultada en diciembre de 2026). La convocatoria de tu año es la que manda: una sede
-        puede abrir o cerrar carreras.
+        <a href={FUENTE_OFERTA}>oferta educativa de la BUAP</a> (consultada en diciembre de 2026). Una sede puede abrir o cerrar carreras de un año a
+        otro, así que confírmalo en la convocatoria.
       </p>
       <div className="fila">
         <Link className="btn" href="/mini">
