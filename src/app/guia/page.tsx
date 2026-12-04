@@ -117,7 +117,8 @@ export default async function Guia() {
               para decidir quién entra.{" "}
               {c?.fechaExamen
                 ? `La fecha que tenemos para el ciclo ${c.anio} es el ${formatoFecha(c.fechaExamen)}. Confírmala siempre en la convocatoria oficial de tu universidad.`
-                : "Todavía no hay fecha oficial para el próximo ciclo. Cuando salga la convocatoria de tu universidad, la ponemos aquí y en tu cuenta regresiva."}
+                : "Todavía no hay fecha oficial para el próximo ciclo. Cuando salga la convocatoria de tu universidad, la ponemos aquí y en tu cuenta regresiva."}{" "}
+              <Link href="/examen-admision-buap-2027">Calendario y estructura del examen BUAP 2027</Link>.
             </p>
           </Encabezado>
           <ol className="ed-tarjetas">

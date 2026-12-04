@@ -21,6 +21,7 @@ export function Pie() {
           </p>
         </div>
         <nav aria-label="Pie" style={{ display: "grid", gap: 6 }}>
+          <Link href="/examen-admision-buap-2027">Examen de admisión BUAP 2027</Link>
           <Link href="/guia">Guía del examen</Link>
           <Link href="/guia-interactiva-exani-ii">Guía interactiva EXANI-II</Link>
           <Link href="/examen-buap-2027-preparatoria">Examen BUAP 2027 desde la prepa</Link>

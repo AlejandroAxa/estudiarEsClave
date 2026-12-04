@@ -210,7 +210,8 @@ export default async function Portada() {
           </p>
           <span className="joa-nota">
             Guía del sustentante del CENEVAL y su página para la BUAP. Medicina
-            va aparte, en dos etapas. Lee la{" "}
+            va aparte, en dos etapas. Mira{" "}
+            <Link href="/examen-admision-buap-2027">cuándo es el examen BUAP 2027</Link>, lee la{" "}
             <Link href="/guia">guía del examen en corto</Link>, practica con la{" "}
             <Link href="/guia-interactiva-exani-ii">guía interactiva</Link> o
             revisa el <Link href="/areas">temario por área</Link>.
