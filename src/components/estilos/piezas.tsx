@@ -1,4 +1,6 @@
 import Link from "next/link";
+import Image from "next/image";
+import type { FotoLibre } from "@/lib/fotos-estados";
 import { Check, type LucideIcon } from "lucide-react";
 
 /**
@@ -273,5 +275,20 @@ export function TarjetasModulo({ modulos }: { modulos: { href: string; icono: Re
         </li>
       ))}
     </ul>
+  );
+}
+
+/** Foto grande con su lugar encima y el crédito de Wikimedia Commons debajo. */
+export function FotoConCredito({ foto }: { foto: FotoLibre }) {
+  return (
+    <figure className="ed-foto-uni">
+      <div className="ed-foto-uni-marco">
+        <Image src={foto.src} alt={foto.lugar} width={foto.ancho} height={foto.alto} sizes="(min-width: 1200px) 1120px, 100vw" />
+        <span className="ed-foto-uni-lugar">{foto.lugar}</span>
+      </div>
+      <figcaption>
+        Foto: <a href={foto.origen}>{foto.autor}</a>, {foto.licenciaUrl ? <a href={foto.licenciaUrl}>{foto.licencia}</a> : foto.licencia}, vía Wikimedia Commons.
+      </figcaption>
+    </figure>
   );
 }
