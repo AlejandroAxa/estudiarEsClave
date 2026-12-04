@@ -30,6 +30,21 @@ export function rutasPublicas(): string[] {
   ];
 }
 
+/**
+ * Ruta de la página a partir de los segmentos de `/ruta.md` («» es la portada).
+ * La reescritura puede dejar `/` codificadas en un segmento; un `%` suelto
+ * (dirección mal formada) da `null` para responder 404 y no un error.
+ */
+export function rutaDeSegmentos(segmentos: string[] = []): string | null {
+  try {
+    const partes = segmentos.flatMap((p) => decodeURIComponent(p).split("/")).filter(Boolean);
+    const ruta = partes.length ? `/${partes.join("/")}` : "";
+    return ruta === "/index" ? "" : ruta;
+  } catch {
+    return null;
+  }
+}
+
 /** Dirección de la versión en Markdown de una página («» es la portada). */
 export const rutaMarkdown = (ruta: string) => (ruta === "" || ruta === "/" ? "/index.md" : `${ruta}.md`);
 

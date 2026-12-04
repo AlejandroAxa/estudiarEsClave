@@ -8,7 +8,7 @@
  */
 import { mapaMarkdown } from "@/lib/mapa-markdown";
 import { htmlAMarkdown, metaDeHtml } from "@/lib/markdown";
-import { rutasPublicas } from "@/lib/rutas-publicas";
+import { rutaDeSegmentos, rutasPublicas } from "@/lib/rutas-publicas";
 import { urlSitio } from "@/lib/sitio";
 
 export const dynamic = "force-dynamic";
@@ -29,12 +29,10 @@ async function htmlDe(ruta: string, origen: string): Promise<string | null> {
 }
 
 export async function GET(req: Request, { params }: { params: Promise<{ ruta?: string[] }> }) {
-  const partes = ((await params).ruta ?? []).flatMap((p) => decodeURIComponent(p).split("/")).filter(Boolean);
-  let ruta = partes.length ? `/${partes.join("/")}` : "";
-  if (ruta === "/index") ruta = "";
+  const ruta = rutaDeSegmentos((await params).ruta);
   // /sitemap.md también pasa por la reescritura de *.md.
   if (ruta === "/sitemap") return mapaMarkdown();
-  if (!rutasPublicas().includes(ruta)) return new Response("No encontrada\n", { status: 404, headers: { "content-type": "text/plain; charset=utf-8" } });
+  if (ruta === null || !rutasPublicas().includes(ruta)) return new Response("No encontrada\n", { status: 404, headers: { "content-type": "text/plain; charset=utf-8" } });
 
   const base = urlSitio();
   const html = await htmlDe(ruta, new URL(req.url).origin);
