@@ -73,8 +73,8 @@ export default function Convocatoria2027() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(ldPreguntas(PREGUNTAS)) }} />
       <h1 style={{ fontSize: "clamp(32px,5vw,56px)" }}>Convocatoria BUAP 2027: pasos para registrarte</h1>
       <p className="lead">
-        Qué tienes que hacer, y en qué orden, para presentar el examen de admisión a licenciatura de la BUAP. La convocatoria 2027 todavía no sale: los
-        pasos y las fechas son los de 2026, para que sepas qué esperar y no se te pase nada.
+        Estos son los trámites, en orden, para presentar el examen de admisión a licenciatura de la BUAP. La convocatoria 2027 todavía no sale, así
+        que las fechas son las de 2026 y te sirven para calcular los tiempos.
       </p>
 
       <section className="pila" aria-labelledby="pasos">
@@ -131,8 +131,8 @@ export default function Convocatoria2027() {
 
       <p className="small">
         Fuentes: <a href={FUENTE_EJE_CENTRAL_2026}>nota de Eje Central sobre la convocatoria BUAP 2026</a> y el{" "}
-        <a href={FUENTE_MEXTUDIA_2026}>resumen de la convocatoria 2026 de Mextudia</a>. Estudiar es Clave no tiene relación con la BUAP: la
-        convocatoria oficial de tu año es la que manda.
+        <a href={FUENTE_MEXTUDIA_2026}>resumen de la convocatoria 2026 de Mextudia</a>. Estudiar es Clave no tiene relación con la BUAP. Si algo
+        cambia, vale lo que diga la convocatoria oficial de tu año.
       </p>
       <div className="fila">
         <Link className="btn" href="/mini">

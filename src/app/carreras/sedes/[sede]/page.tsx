@@ -57,9 +57,10 @@ export default async function PaginaSede({ params }: Params) {
       </nav>
       <h1 style={{ fontSize: "clamp(32px,5vw,56px)" }}>Carreras de la BUAP en {s.nombre}</h1>
       <p className="lead">
-        {s.nombre} es sede del Complejo Regional {s.complejo} de la BUAP. {carreras.length === 1
-          ? "Esta es la licenciatura que se imparte ahí y el examen de admisión que presentas."
-          : `Estas son las ${carreras.length} licenciaturas que se imparten ahí y el examen de admisión que presentas para cada una.`}
+        {s.nombre} es sede del Complejo Regional {s.complejo} de la BUAP.{" "}
+        {carreras.length === 1
+          ? "Ahí se imparte una licenciatura, y abajo ves qué examen de admisión presentas para entrar."
+          : `Ahí se imparten ${carreras.length} licenciaturas, y abajo ves qué examen de admisión presentas para cada una.`}
       </p>
       <section className="pila" aria-labelledby="carreras-t">
         <h2 id="carreras-t">Licenciaturas en {s.nombre}</h2>
@@ -99,7 +100,7 @@ export default async function PaginaSede({ params }: Params) {
       )}
       <p className="small">
         Fuentes: <a href={FUENTE_SEDES}>resumen de matrícula 2023-2024 de la BUAP</a> y la <a href={FUENTE_OFERTA}>oferta educativa de la BUAP</a>{" "}
-        (consultada en diciembre de 2026). La convocatoria de tu año es la que manda: una sede puede abrir o cerrar carreras.
+        (consultada en diciembre de 2026). Una sede puede abrir o cerrar carreras de un año a otro, así que confírmalo en la convocatoria.
       </p>
       <div className="fila">
         <Link className="btn" href="/mini">

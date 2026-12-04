@@ -63,16 +63,16 @@ export default function SimuladorBuap() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(ldPreguntas(PREGUNTAS)) }} />
       <h1 style={{ fontSize: "clamp(32px,5vw,56px)" }}>Simulador del examen BUAP</h1>
       <p className="lead">
-        Cuando se habla del «simulador de la BUAP» se habla de dos cosas distintas: el examen de práctica oficial, que revisa tu computadora antes
-        del examen desde casa, y un simulador para estudiar las preguntas. Aquí tienes los dos.
+        Con «simulador de la BUAP» se busca a veces el examen de práctica oficial del CENEVAL, que revisa tu computadora antes del examen desde
+        casa, y a veces un simulador con preguntas para estudiar. Abajo está cada uno.
       </p>
 
       <section className="pila" aria-labelledby="oficial">
         <h2 id="oficial">El simulador oficial: el examen de práctica del CENEVAL</h2>
         <p>
-          Antes del EXANI-II, el CENEVAL te da un examen de práctica en su <strong>Navegador Seguro</strong>, el programa con el que presentas el
+          Antes del EXANI-II, el CENEVAL te da un examen de práctica en su Navegador Seguro, el programa con el que presentas el
           examen desde casa. Sirve para que conozcas el sistema y detectes fallas técnicas a tiempo. Tiene menos de 30 preguntas, que no tienen que
-          ver con el examen real, y <strong>no cuenta para tu calificación</strong>.
+          ver con el examen real, y no cuenta para tu calificación.
         </p>
         <ul className="lista">
           <li>Se hace una sola vez, en la misma computadora y con la misma conexión que usarás en el examen.</li>
@@ -110,8 +110,8 @@ export default function SimuladorBuap() {
       <section className="pila" aria-labelledby="practicar">
         <h2 id="practicar">El simulador para estudiar: preguntas tipo EXANI-II</h2>
         <p>
-          El examen de práctica oficial revisa tu computadora, no lo que sabes. Para estudiar, en Estudiar es Clave practicas con preguntas originales
-          con el mismo formato del EXANI-II de la BUAP: tres opciones, una sola correcta y la explicación de por qué cada opción es correcta o no.
+          El examen de práctica oficial solo revisa tu equipo, así que no te sirve para estudiar. En Estudiar es Clave practicas con preguntas
+          originales en el formato del EXANI-II de la BUAP: tres opciones, una correcta y la explicación de cada una.
         </p>
         <ul className="lista">
           <li>
