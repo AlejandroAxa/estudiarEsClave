@@ -63,8 +63,8 @@ export default function SimuladorBuap() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(ldPreguntas(PREGUNTAS)) }} />
       <h1 style={{ fontSize: "clamp(32px,5vw,56px)" }}>Simulador del examen BUAP</h1>
       <p className="lead">
-        Con «simulador de la BUAP» se busca a veces el examen de práctica oficial del CENEVAL, que revisa tu computadora antes del examen desde
-        casa, y a veces un simulador con preguntas para estudiar. Abajo está cada uno.
+        Hay dos cosas que se llaman así: el examen de práctica oficial del CENEVAL, que revisa tu computadora antes del examen desde casa, y un
+        simulador con preguntas tipo EXANI-II para estudiar.
       </p>
 
       <section className="pila" aria-labelledby="oficial">

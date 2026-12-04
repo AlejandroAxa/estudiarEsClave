@@ -69,8 +69,8 @@ export default async function ExamenBuap2027() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(ldPreguntas(PREGUNTAS)) }} />
       <h1 style={{ fontSize: "clamp(32px,5vw,56px)" }}>Examen de admisión BUAP 2027</h1>
       <p className="lead">
-        Si quieres entrar a licenciatura en la BUAP en 2027, aquí ves cuándo sería el examen según el calendario de 2026, qué examen aplica, cuántas
-        preguntas tiene y qué temas estudiar.
+        Para entrar a licenciatura en la BUAP presentas el EXANI-II del CENEVAL: 190 preguntas (210 si vas por Medicina) en hasta 5 horas. La
+        fecha de 2027 sale en la convocatoria; mientras tanto, el calendario de 2026 te da una buena idea de los tiempos.
       </p>
 
       <section className="pila" aria-labelledby="cuando">
