@@ -99,11 +99,11 @@ export function LineaTiempo({ hitos, etiquetaFecha }: { hitos: Hito[]; etiquetaF
 export type Parte = { nombre: string; n: number; color: string; href?: string; nota?: string };
 
 /** Barra horizontal con el reparto de preguntas del examen y su leyenda. */
-export function BarraReparto({ partes, etiqueta }: { partes: Parte[]; etiqueta: string }) {
+export function BarraReparto({ partes, etiqueta, sinTotal = false }: { partes: Parte[]; etiqueta: string; sinTotal?: boolean }) {
   const total = partes.reduce((s, p) => s + p.n, 0);
   return (
     <figure className="ed-reparto">
-      <div className="ed-reparto-barra" role="img" aria-label={`${etiqueta}: ${partes.map((p) => `${p.nombre} ${p.n}`).join(", ")}. Total ${total}.`}>
+      <div className="ed-reparto-barra" role="img" aria-label={`${etiqueta}: ${partes.map((p) => `${p.nombre} ${p.n}`).join(", ")}${sinTotal ? "" : `. Total ${total}`}.`}>
         {partes.map((p) => (
           <span key={p.nombre} style={{ flexGrow: p.n, background: p.color }} title={`${p.nombre}: ${p.n}`}>
             <b>{p.n}</b>
@@ -120,10 +120,12 @@ export function BarraReparto({ partes, etiqueta }: { partes: Parte[]; etiqueta: 
               {p.nota && <small>{p.nota}</small>}
             </li>
           ))}
-          <li className="ed-reparto-total">
-            <span>Total</span>
-            <b>{total}</b>
-          </li>
+          {!sinTotal && (
+            <li className="ed-reparto-total">
+              <span>Total</span>
+              <b>{total}</b>
+            </li>
+          )}
         </ul>
       </figcaption>
     </figure>
