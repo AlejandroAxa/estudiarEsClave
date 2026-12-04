@@ -14,6 +14,7 @@ const PRIORIDAD: [RegExp, number][] = [
   [/^\/(examen-admision-buap-2027|convocatoria-buap-2027|simulador-examen-buap|guia|guia-interactiva-exani-ii|examen-buap-2027-preparatoria|carreras|areas|mini)$/, 0.9],
   [/^\/carreras\//, 0.8],
   [/^\/areas\//, 0.7],
+  [/^\/exani-ii-por-estado(\/[^/]+)?$/, 0.7],
   [/^\/(planes|preguntas-frecuentes)$/, 0.6],
   [/^\/(privacidad|terminos)$/, 0.2],
 ];
@@ -39,6 +40,8 @@ const FUENTES: [RegExp, string[]][] = [
   [/^\/carreras\/sedes\/[^/]+$/, ["app/carreras/sedes/[sede]/page.tsx", "lib/sedes.ts"]],
   [/^\/carreras\/[^/]+$/, ["app/carreras/[slug]/page.tsx", "lib/areas-generales.ts"]],
   [/^\/carreras\/[^/]+\/[^/]+$/, ["app/carreras/[slug]/[carrera]/page.tsx", "lib/areas-generales.ts", "lib/carreras.ts", "lib/areas-exani.ts"]],
+  [/^\/exani-ii-por-estado$/, ["app/exani-ii-por-estado/page.tsx", "lib/estados.ts"]],
+  [/^\/exani-ii-por-estado\/[^/]+$/, ["app/exani-ii-por-estado/[estado]/page.tsx", "lib/estados.ts", "lib/areas-exani.ts"]],
   [/^\/areas$/, ["app/areas/page.tsx", "lib/areas-exani.ts"]],
   [/^\/areas\//, ["app/areas/[slug]/page.tsx", "lib/areas-exani.ts", "lib/bibliografia-exani.ts", "lib/videos.ts"]],
   [/^\/planes$/, ["app/planes/page.tsx", "lib/planes-area.ts"]],

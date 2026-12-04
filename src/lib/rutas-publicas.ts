@@ -5,6 +5,7 @@
 import { AREAS } from "./areas-exani";
 import { AREAS_GENERALES } from "./areas-generales";
 import { todasLasCarreras } from "./carreras";
+import { ESTADOS } from "./estados";
 import { SEDES } from "./sedes";
 
 // /prepa no va: es «próximamente» y tiene noindex hasta que exista el simulador del EXANI-I.
@@ -24,6 +25,8 @@ export function rutasPublicas(): string[] {
     ...todasLasCarreras().map((c) => `/carreras/${c.area.slug}/${c.slug}`),
     "/carreras/sedes",
     ...SEDES.map((s) => `/carreras/sedes/${s.slug}`),
+    "/exani-ii-por-estado",
+    ...ESTADOS.map((e) => `/exani-ii-por-estado/${e.slug}`),
     "/areas",
     ...AREAS.map((a) => `/areas/${a.slug}`),
     "/planes",
@@ -89,6 +92,13 @@ export function mapaPublico(): SeccionMapa[] {
       paginas: [
         { nombre: "Todas las sedes regionales de la BUAP", ruta: "/carreras/sedes" },
         ...SEDES.map((s) => ({ nombre: `Carreras BUAP en ${s.nombre}`, ruta: `/carreras/sedes/${s.slug}`, nota: `Complejo Regional ${s.complejo}` })),
+      ],
+    },
+    {
+      titulo: "EXANI-II en otros estados",
+      paginas: [
+        { nombre: "Universidades que piden el EXANI-II, por estado", ruta: "/exani-ii-por-estado" },
+        ...ESTADOS.map((e) => ({ nombre: `EXANI-II en ${e.nombre}`, ruta: `/exani-ii-por-estado/${e.slug}`, nota: e.universidades.map((u) => u.siglas).join(", ") })),
       ],
     },
     {
