@@ -52,7 +52,7 @@ const PREGUNTAS: { p: string; r: React.ReactNode }[] = [
   },
   {
     p: "¿Esta guía interactiva es del CENEVAL?",
-    r: "No. Estudiar es Clave es un simulador independiente: no está afiliado al CENEVAL ni a la BUAP. Usamos la estructura y el temario que publica el CENEVAL para que practiques lo que de verdad viene.",
+    r: "No. Estudiar es Clave es un simulador independiente: no está afiliado al CENEVAL ni a la BUAP. Las preguntas son nuestras, pero siguen la estructura y el temario que publica el CENEVAL.",
   },
   {
     p: "¿Cuántas preguntas tiene el EXANI-II del CENEVAL en la BUAP?",

@@ -69,7 +69,7 @@ const PREGUNTAS: { p: string; r: React.ReactNode }[] = [
   },
   {
     p: "¿Ya salió la convocatoria BUAP 2027?",
-    r: "Al momento de escribir esta página, no. Las fechas, el costo y los requisitos del ciclo 2027 solo los da la BUAP en su convocatoria; aquí no publicamos fechas que no estén confirmadas.",
+    r: "Todavía no. Las fechas, el costo y los requisitos del ciclo 2027 solo los da la BUAP en su convocatoria; aquí no publicamos fechas que no estén confirmadas.",
   },
   {
     p: "¿Qué puntaje necesito para entrar a la BUAP?",

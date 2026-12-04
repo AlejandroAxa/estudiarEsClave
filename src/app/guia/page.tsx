@@ -193,7 +193,7 @@ export default async function Guia() {
         <div className="wrap">
           <span className="ed-ojo">Siguiente paso</span>
           <h2 className="ed-h2">
-            ¿Listo para saber <span className="ed-acento">dónde estás?</span>
+            Mide <span className="ed-acento">cómo vas hoy.</span>
           </h2>
           <p className="ed-intro">
             Quince preguntas (18 si vas por Medicina), veinte minutos y sin registrarte.
